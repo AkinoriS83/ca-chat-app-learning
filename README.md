@@ -33,9 +33,9 @@ ca-chat-app を手元で動かしておくと、理解しやすくなります([
 |---|---|
 | [Clean Architecture の考え方](02-clean-architecture/01-concepts.md) | 関心の分離、依存規則、依存性逆転、飛ばし禁止 |
 | [層とパッケージ](02-clean-architecture/02-layers-and-packages.md) | 7つの層、`import` してよい相手、呼び出しの向きと依存の向き |
-| `02-clean-architecture/03-domain.md` | ドメインの型と検証 |
-| `02-clean-architecture/04-ports.md` | 入力ポートと出力ポート、境界のデータ構造 |
-| `02-clean-architecture/05-usecase.md` | ユースケースの手順の共通形 |
+| [ドメイン](02-clean-architecture/03-domain.md) | 値の型と検証、再現、2人の組、期限 |
+| [入力ポートと出力ポート](02-clean-architecture/04-ports.md) | 18の操作の口、境界のデータ構造、拒否と失敗、操作の約束 |
+| [ユースケース](02-clean-architecture/05-usecase.md) | 手順の共通形、時計と乱数、割り込みの扱い、18のユースケースの一覧 |
 | `02-clean-architecture/06-inbound-adapters.md` | 入力側のアダプター。HTTP と、時間で動くもの |
 | `02-clean-architecture/07-outbound-adapter-pgstore.md` | 保管のアダプター |
 | `02-clean-architecture/08-outbound-adapters-others.md` | 配信、計数、秘密の計算、メール、記録のアダプター |

@@ -15,10 +15,10 @@ Go では、1つのディレクトリが1つのパッケージになります。
 
 | 層 | パッケージ | 置くもの | 詳しい資料 |
 |---|---|---|---|
-| ドメイン | [domain](../../../../ca-chat-app/tree/v0.1.0/server/internal/domain) | 利用者、会話、メッセージと、それらが常に満たす規則 | `02-clean-architecture/03-domain.md` |
-| 入力ポート | [inport](../../../../ca-chat-app/tree/v0.1.0/server/internal/inport) | 外側がユースケースを呼ぶためのインターフェイス、受け渡すデータ構造、拒否の理由 | `02-clean-architecture/04-ports.md` |
+| ドメイン | [domain](../../../../ca-chat-app/tree/v0.1.0/server/internal/domain) | 利用者、会話、メッセージと、それらが常に満たす規則 | [ドメイン](03-domain.md) |
+| 入力ポート | [inport](../../../../ca-chat-app/tree/v0.1.0/server/internal/inport) | 外側がユースケースを呼ぶためのインターフェイス、受け渡すデータ構造、拒否の理由 | [入力ポートと出力ポート](04-ports.md) |
 | 出力ポート | [outport](../../../../ca-chat-app/tree/v0.1.0/server/internal/outport) | ユースケースが外側に求めるインターフェイス(保管、配信など) | 同上 |
-| ユースケース | [usecase](../../../../ca-chat-app/tree/v0.1.0/server/internal/usecase) | 操作ごとの手順 | `02-clean-architecture/05-usecase.md` |
+| ユースケース | [usecase](../../../../ca-chat-app/tree/v0.1.0/server/internal/usecase) | 操作ごとの手順 | [ユースケース](05-usecase.md) |
 | アダプター(入力側) | [httpapi](../../../../ca-chat-app/tree/v0.1.0/server/internal/adapter/httpapi)、[schedule](../../../../ca-chat-app/tree/v0.1.0/server/internal/adapter/schedule) | 入力ポートを呼ぶ部品。HTTP の要求を受けるものと、時間で動くもの | `02-clean-architecture/06-inbound-adapters.md` |
 | アダプター(出力側) | [pgstore](../../../../ca-chat-app/tree/v0.1.0/server/internal/adapter/pgstore)、[memdelivery](../../../../ca-chat-app/tree/v0.1.0/server/internal/adapter/memdelivery)、[memlimit](../../../../ca-chat-app/tree/v0.1.0/server/internal/adapter/memlimit)、[secrethash](../../../../ca-chat-app/tree/v0.1.0/server/internal/adapter/secrethash)、[smtpnotice](../../../../ca-chat-app/tree/v0.1.0/server/internal/adapter/smtpnotice)、[eventlog](../../../../ca-chat-app/tree/v0.1.0/server/internal/adapter/eventlog) | 出力ポートの実装。保管、配信、計数、秘密の計算、メール、記録 | `02-clean-architecture/07-outbound-adapter-pgstore.md`、`02-clean-architecture/08-outbound-adapters-others.md` |
 | 組み立て | [app](../../../../ca-chat-app/tree/v0.1.0/server/internal/app)、[cmd/server](../../../../ca-chat-app/tree/v0.1.0/server/cmd/server)、[apptest](../../../../ca-chat-app/tree/v0.1.0/server/internal/apptest) | 部品を作ってつなぎ、起動する。`apptest` はテストだけを置く | `02-clean-architecture/09-composition-root.md` |
@@ -230,4 +230,4 @@ go-arch-lint が止めます。`httpapi` の `mayDependOn` は `inport` だけ�
 
 ## 次に読む資料
 
-`02-clean-architecture/03-domain.md`(準備中)
+[ドメイン](03-domain.md)
