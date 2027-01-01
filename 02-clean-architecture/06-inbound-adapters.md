@@ -128,7 +128,7 @@ flowchart TD
 | 別の出所(ほかのサイトの画面)からの要求か(1〜3) | CMN-03 | `forbidden` |
 | 要求を読み取れるか(4) | CMN-10、MSG-01 | `unreadable`、`body_invalid_char` |
 
-3は、WebSocket の接続には当てません。ブラウザの WebSocket が、ヘッダーを加えられないためです。1から3の中身は `04-security/03-cross-origin-defense.md` で扱います。
+3は、WebSocket の接続には当てません。ブラウザの WebSocket が、ヘッダーを加えられないためです。1から3の中身は [別のサイトからの要求への防御](../04-security/03-cross-origin-defense.md)で扱います。
 
 この2つの拒否だけは、ユースケースを通りません。作るのは専用の関数です。
 

@@ -2,7 +2,7 @@
 
 ca-chat-app の文書とコードで使う言葉を、一般の呼び方と対応させます。資料の中では、ca-chat-app の呼び方を使います。
 
-各資料を書くときに、語を加えていきます。今あるのは、`01-overview/`、`02-clean-architecture/`、`03-server/` に出てくる語です。
+各資料を書くときに、語を加えていきます。今あるのは、`01-overview/`、`02-clean-architecture/`、`03-server/`、`04-security/` に出てくる語です。
 
 ## Clean Architecture の用語
 
@@ -59,6 +59,23 @@ ca-chat-app の文書とコードで使う言葉を、一般の呼び方と対�
 | デッドロック | deadlock | 互いに相手のロックを待ち、どちらも進めなくなること | [トランザクション](03-server/05-transactions-and-locking.md#デッドロック-取る順をそろえる) |
 | 受け口 | メールサーバー | 送ったメールを受け取る相手。開発環境では Mailpit | [メールとログ](03-server/06-mail-and-logging.md#誰に送るのか-mailpit) |
 | 記録 | ログ | サーバーが出力する出来事の行 | [メールとログ](03-server/06-mail-and-logging.md#ログ) |
+
+## セキュリティの用語
+
+| 用語 | 一般の呼び方 | 意味 | 詳しい資料 |
+|---|---|---|---|
+| 計算した値 | ハッシュ値 | 元の値から決まり、元の値へは戻せない値。パスワードは Argon2id、資格は SHA-256 で計算する | [パスワードの保管](04-security/01-password-storage.md#何から守るのか) |
+| ソルト | salt | 計算のたびに混ぜる乱数。同じパスワードでも違う値になる。秘密ではない | [パスワードの保管](04-security/01-password-storage.md#ソルト-同じパスワードでも違う値にする) |
+| 総当たり | brute force | 候補を次々に試して、秘密を当てようとすること | [頻度の上限](04-security/05-rate-limit-and-information-leak.md#パスワードの総当たりを止める) |
+| ログイン状態 | セッション | ログインした人を、以後の要求でも見分けるための記録。サーバーが保管する | [ログイン状態](04-security/02-session-and-cookie.md#要求は毎回はじめまして) |
+| セッション固定 | session fixation | 攻撃者の知っている資格を使わせ、ログインの後に乗っ取る攻撃 | [ログイン状態](04-security/02-session-and-cookie.md#ログインのたびに新しい資格にする) |
+| サイト | site | スキームと、登録できるドメインの組。出所より広く、ポートとサブドメインを見ない | [別のサイトからの要求](04-security/03-cross-origin-defense.md#出所とサイト) |
+| CSRF | クロスサイトリクエストフォージェリ | ほかのサイトの画面が、利用者のブラウザから、知らないうちに要求を送らせる攻撃 | [別のサイトからの要求](04-security/03-cross-origin-defense.md#何が起こりうるか) |
+| DNS rebinding | — | 名前の行き先を後から変え、別のサーバーへの要求を、同じ出所に見せる攻撃 | [別のサイトからの要求](04-security/03-cross-origin-defense.md#1-宛てた名前を確かめる) |
+| 固定のヘッダー | カスタムヘッダー | クライアントが全部の要求に付ける `X-Chat-Client`。別の出所の画面は付けられない | [別のサイトからの要求](04-security/03-cross-origin-defense.md#3-固定のヘッダーを求める) |
+| プリフライト | preflight request | 別の出所へ特別な要求を送る前に、ブラウザが送ってよいかを尋ねる要求 | [別のサイトからの要求](04-security/03-cross-origin-defense.md#3-固定のヘッダーを求める) |
+| 断片 | フラグメント | URL の `#` より後ろ。サーバーへは送られない。メールのリンクの資格を置く | [メールのリンク](04-security/04-tokens-and-links.md#資格を断片に置く) |
+| XSS | クロスサイトスクリプティング | 利用者の入力などを、画面の中でプログラムとして動かす攻撃 | [情報の漏れ](04-security/05-rate-limit-and-information-leak.md#入力をプログラムにしない) |
 
 ## アプリの用語
 

@@ -133,11 +133,11 @@ ADR(Architecture Decision Record)は、設計の判断を1件ずつ残す文書�
 
 | 技術 | 版 | 使い道 | 資料 |
 |---|---|---|---|
-| Argon2id(`golang.org/x/crypto/argon2`) | v0.62.0 | パスワードの保管と照合 | `04-security/01-password-storage.md` |
-| Cookie、`crypto/rand`、`crypto/sha256` | 標準ライブラリ | ログイン状態 | `04-security/02-session-and-cookie.md` |
-| `Host`、`Sec-Fetch-Site`、`Origin` の確認 | — | 別のサイトからの要求を拒む | `04-security/03-cross-origin-defense.md` |
-| メールのリンクに載せる一時的な資格 | — | 登録、再設定、メールアドレスの変更 | `04-security/04-tokens-and-links.md` |
-| 頻度の上限、失敗の計数 | — | 総当たりと濫用を抑える | `04-security/05-rate-limit-and-information-leak.md` |
+| Argon2id(`golang.org/x/crypto/argon2`) | v0.62.0 | パスワードの保管と照合 | [パスワードの保管](../04-security/01-password-storage.md) |
+| Cookie、`crypto/rand`、`crypto/sha256` | 標準ライブラリ | ログイン状態 | [ログイン状態と Cookie](../04-security/02-session-and-cookie.md) |
+| `Host`、`Sec-Fetch-Site`、`Origin` の確認 | — | 別のサイトからの要求を拒む | [別のサイトからの要求への防御](../04-security/03-cross-origin-defense.md) |
+| メールのリンクに載せる一時的な資格 | — | 登録、再設定、メールアドレスの変更 | [メールのリンクと一時的な資格](../04-security/04-tokens-and-links.md) |
+| 頻度の上限、失敗の計数 | — | 総当たりと濫用を抑える | [頻度の上限と、情報の漏れ](../04-security/05-rate-limit-and-information-leak.md) |
 
 ### クライアント
 

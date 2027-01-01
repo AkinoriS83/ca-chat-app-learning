@@ -314,4 +314,4 @@ D と E が、`apptest` が `app.New` を使う理由です。
 
 ## 次に読む資料
 
-Clean Architecture の資料は、ここまでです。次は、興味のある分野へ進んでください。Go の書き方で引っかかった人は [このコードを読むための Go](../03-server/01-go-language.md)から、安全性が気になる人は `04-security/01-password-storage.md`(準備中)から始められます。
+Clean Architecture の資料は、ここまでです。次は、興味のある分野へ進んでください。Go の書き方で引っかかった人は [このコードを読むための Go](../03-server/01-go-language.md)から、安全性が気になる人は [パスワードの保管](../04-security/01-password-storage.md)から始められます。

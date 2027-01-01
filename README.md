@@ -61,11 +61,11 @@ ca-chat-app を手元で動かしておくと、理解しやすくなります([
 
 | 資料 | 内容 |
 |---|---|
-| `04-security/01-password-storage.md` | パスワードの保管 |
-| `04-security/02-session-and-cookie.md` | ログイン状態と Cookie |
-| `04-security/03-cross-origin-defense.md` | 別のサイトからの要求への防御 |
-| `04-security/04-tokens-and-links.md` | メールのリンクと一時的な資格 |
-| `04-security/05-rate-limit-and-information-leak.md` | 頻度の上限と、情報の漏れ |
+| [パスワードの保管](04-security/01-password-storage.md) | Argon2id の条件、ソルト、保管する文字列、受け付ける長さ |
+| [ログイン状態と Cookie](04-security/02-session-and-cookie.md) | 資格の作り方と保管、Cookie の属性、無効にする方法 |
+| [別のサイトからの要求への防御](04-security/03-cross-origin-defense.md) | CSRF、DNS rebinding、`Host`・`Sec-Fetch-Site`・固定のヘッダー |
+| [メールのリンクと一時的な資格](04-security/04-tokens-and-links.md) | URL の断片、期限と1度きり、再設定とメールアドレスの変更 |
+| [頻度の上限と、情報の漏れ](04-security/05-rate-limit-and-information-leak.md) | 2種類の数え方、区別できない応答、応答の時間、XSS |
 
 ### 05-client クライアント
 

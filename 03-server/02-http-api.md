@@ -99,7 +99,7 @@ flowchart LR
 
 `ServeMux` より前の2つは、すべての要求に効きます。後ろの2つは、登録する行で選びます。どの経路に何を当てているかが、`New` の一覧を見れば分かります。
 
-確認の中身は `04-security/03-cross-origin-defense.md` で扱います。
+確認の中身は [別のサイトからの要求への防御](../04-security/03-cross-origin-defense.md)で扱います。
 
 ## 要求を読む
 
