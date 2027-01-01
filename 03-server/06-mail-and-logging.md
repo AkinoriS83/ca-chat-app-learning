@@ -326,4 +326,4 @@ func TestRecordKeepsOneLine(t *testing.T) {
 
 ## 次に読む資料
 
-サーバーの技術の資料は、ここまでです。パスワードの保管やログイン状態の仕組みは [パスワードの保管](../04-security/01-password-storage.md)から、画面の側は `05-client/01-svelte-typescript-vite.md`(準備中)から始められます。
+サーバーの技術の資料は、ここまでです。パスワードの保管やログイン状態の仕組みは [パスワードの保管](../04-security/01-password-storage.md)から、画面の側は [Svelte、TypeScript、Vite](../05-client/01-svelte-typescript-vite.md)から始められます。

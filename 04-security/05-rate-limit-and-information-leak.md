@@ -303,4 +303,4 @@ Svelte にも、HTML として埋め込む書き方(`{@html …}`)がありま�
 
 ## 次に読む資料
 
-セキュリティの資料は、ここまでです。画面の側の作りは `05-client/01-svelte-typescript-vite.md`(準備中)から読めます。Go とデータベースの側に戻るなら、[トランザクションとロック](../03-server/05-transactions-and-locking.md)が、1度きりの資格やパスワードの変更を支える仕組みを説明しています。
+セキュリティの資料は、ここまでです。画面の側の作りは [Svelte、TypeScript、Vite](../05-client/01-svelte-typescript-vite.md)から読めます。Go とデータベースの側に戻るなら、[トランザクションとロック](../03-server/05-transactions-and-locking.md)が、1度きりの資格やパスワードの変更を支える仕組みを説明しています。

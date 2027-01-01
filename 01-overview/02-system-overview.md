@@ -143,11 +143,11 @@ ADR(Architecture Decision Record)は、設計の判断を1件ずつ残す文書�
 
 | 技術 | 版 | 使い道 | 資料 |
 |---|---|---|---|
-| Svelte | 5.63.0 | 画面の部品 | `05-client/01-svelte-typescript-vite.md` |
-| TypeScript | 6.0.3 | クライアントの言語 | `05-client/01-svelte-typescript-vite.md` |
-| Vite | 8.4.6 | ビルド | `05-client/01-svelte-typescript-vite.md` |
-| `fetch`、`WebSocket` | ブラウザの標準の機能 | サーバーとの通信 | `05-client/03-state-and-realtime.md` |
-| `localStorage` | ブラウザの標準の機能 | 表示言語を保つ | `05-client/04-i18n.md` |
+| Svelte | 5.63.0 | 画面の部品 | [Svelte、TypeScript、Vite](../05-client/01-svelte-typescript-vite.md) |
+| TypeScript | 6.0.3 | クライアントの言語 | [Svelte、TypeScript、Vite](../05-client/01-svelte-typescript-vite.md) |
+| Vite | 8.4.6 | ビルド | [Svelte、TypeScript、Vite](../05-client/01-svelte-typescript-vite.md) |
+| `fetch`、`WebSocket` | ブラウザの標準の機能 | サーバーとの通信 | [状態と、即時の反映](../05-client/03-state-and-realtime.md) |
+| `localStorage` | ブラウザの標準の機能 | 表示言語を保つ | [多言語対応](../05-client/04-i18n.md) |
 
 ### 検査、テスト、環境
 

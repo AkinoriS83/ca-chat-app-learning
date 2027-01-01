@@ -71,10 +71,10 @@ ca-chat-app を手元で動かしておくと、理解しやすくなります([
 
 | 資料 | 内容 |
 |---|---|
-| `05-client/01-svelte-typescript-vite.md` | Svelte、TypeScript、Vite |
-| `05-client/02-client-structure.md` | クライアントの分け方 |
-| `05-client/03-state-and-realtime.md` | 状態と即時の反映 |
-| `05-client/04-i18n.md` | 多言語対応 |
+| [Svelte、TypeScript、Vite](05-client/01-svelte-typescript-vite.md) | 部品の読み方、型の設定、ビルドが確かめないこと |
+| [クライアントの分け方](05-client/02-client-structure.md) | 4つの部分、層を重ねない理由、`import` の向きの検査、画面の選び方 |
+| [状態と、即時の反映](05-client/03-state-and-realtime.md) | 要求の結果の扱い、遅れて届いた結果、配信と履歴の突き合わせ、送り直し |
+| [多言語対応](05-client/04-i18n.md) | 表示言語の決め方、欠けた文言の検出、`localStorage`、日時の表記 |
 
 ### 06-quality-and-tools 品質と道具
 

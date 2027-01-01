@@ -262,7 +262,7 @@ func endSession(conn *websocket.Conn, stop chan<- struct{}) {
 
 接続が成り立ったかどうかは `Promise` で、その後の出来事は呼び戻しの関数で伝えます。コメントにあるとおり、ブラウザは接続が断られた理由を教えてくれません。401 でも 500 でも、プログラムからは同じ「つながらなかった」に見えます。
 
-`openStream` を使う側は `05-client/03-state-and-realtime.md` で扱います。
+`openStream` を使う側は、[状態と、即時の反映](../05-client/03-state-and-realtime.md)で扱います。
 
 ## まだ、していないこと
 

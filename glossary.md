@@ -2,7 +2,7 @@
 
 ca-chat-app の文書とコードで使う言葉を、一般の呼び方と対応させます。資料の中では、ca-chat-app の呼び方を使います。
 
-各資料を書くときに、語を加えていきます。今あるのは、`01-overview/`、`02-clean-architecture/`、`03-server/`、`04-security/` に出てくる語です。
+各資料を書くときに、語を加えていきます。今あるのは、`01-overview/`、`02-clean-architecture/`、`03-server/`、`04-security/`、`05-client/` に出てくる語です。
 
 ## Clean Architecture の用語
 
@@ -76,6 +76,21 @@ ca-chat-app の文書とコードで使う言葉を、一般の呼び方と対�
 | プリフライト | preflight request | 別の出所へ特別な要求を送る前に、ブラウザが送ってよいかを尋ねる要求 | [別のサイトからの要求](04-security/03-cross-origin-defense.md#3-固定のヘッダーを求める) |
 | 断片 | フラグメント | URL の `#` より後ろ。サーバーへは送られない。メールのリンクの資格を置く | [メールのリンク](04-security/04-tokens-and-links.md#資格を断片に置く) |
 | XSS | クロスサイトスクリプティング | 利用者の入力などを、画面の中でプログラムとして動かす攻撃 | [情報の漏れ](04-security/05-rate-limit-and-information-leak.md#入力をプログラムにしない) |
+
+## クライアントの用語
+
+| 用語 | 一般の呼び方 | 意味 | 詳しい資料 |
+|---|---|---|---|
+| 表示 | view | 画面の部品と文言。`client/src/ui/` | [クライアントの分け方](05-client/02-client-structure.md#4つの部分) |
+| 状態と手順 | — | 何を示しているかと、操作されたら何をするか。`client/src/state/` | [クライアントの分け方](05-client/02-client-structure.md#4つの部分) |
+| 部品 | component | 画面の一部を作る `.svelte` のファイル | [Svelte](05-client/01-svelte-typescript-vite.md#svelte-の部品を読む) |
+| rune | — | `$state`、`$derived` など、`$` で始まる Svelte の文法 | [Svelte](05-client/01-svelte-typescript-vite.md#rune-という特別な語) |
+| 判別できる共用体 | discriminated union | 種類を示す項目(`kind`)で、どの形かを見分ける型 | [TypeScript](05-client/01-svelte-typescript-vite.md#印で見分ける型) |
+| 配布物 | build output、bundle | ビルドが作る、ブラウザに配るファイル | [Vite](05-client/01-svelte-typescript-vite.md#vite-が作るもの) |
+| 世代 | generation | 画面や会話を替えるたびに進む番号。遅れて届いた結果を見分ける | [状態](05-client/03-state-and-realtime.md#遅れて届いた結果を捨てる) |
+| 復元された画面 | bfcache からの復元 | 離れたページを、ブラウザがメモリから元の状態で戻したもの | [クライアントの分け方](05-client/02-client-structure.md#ブラウザの出来事を受ける) |
+| 表示言語 | locale に近い | 画面の文言と日時の表記に使う言語。日本語か英語 | [多言語対応](05-client/04-i18n.md#表示言語を決める) |
+| 保存領域 | `localStorage` | ブラウザが出所ごとに値を保つ場所。表示言語だけを置く | [多言語対応](05-client/04-i18n.md#選んだ言語を覚える) |
 
 ## アプリの用語
 
