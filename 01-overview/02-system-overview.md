@@ -112,7 +112,7 @@ ADR(Architecture Decision Record)は、設計の判断を1件ずつ残す文書�
 
 ## 技術の一覧
 
-版は `v0.1.0` の `go.mod`、`package.json`、`compose.yaml`、`Dockerfile` などから取りました。リンクになっていない資料は準備中です。
+版は `v0.1.0` の `go.mod`、`package.json`、`compose.yaml`、`Dockerfile` などから取りました。
 
 ### サーバー
 
@@ -171,8 +171,8 @@ ADR(Architecture Decision Record)は、設計の判断を1件ずつ残す文書�
 
 | 技術 | 使い道 | 資料 |
 |---|---|---|
-| 企画書から詳細設計までの文書 | 決めたことと理由を残す | `07-development-process/01-documents-and-slices.md` |
-| Claude Code(CLAUDE.md、rules、skills) | AI と開発を進める | `07-development-process/02-working-with-ai.md` |
+| 企画書から詳細設計までの文書 | 決めたことと理由を残す | [文書と、機能の切り分け](../07-development-process/01-documents-and-slices.md) |
+| Claude Code(CLAUDE.md、rules、skills) | AI と開発を進める | [AI との開発](../07-development-process/02-working-with-ai.md) |
 
 ## なぜこうしたか
 

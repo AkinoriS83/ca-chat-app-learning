@@ -6,8 +6,6 @@
 - **対象の版**: ca-chat-app の `v0.1.0`(コミット `98fbd54`)。コードへのリンクも引用も、この版のものです
 - **中心**: `02-clean-architecture/`。ほかの分野は、そこから必要に応じて読めます
 
-資料は作成中です。下の目次で、リンクになっていないものは準備中です。
-
 ## 学ぶ順
 
 1. `01-overview/` で、何を作っているか、どう動いているかをつかむ。
@@ -90,8 +88,8 @@ ca-chat-app を手元で動かしておくと、理解しやすくなります([
 
 | 資料 | 内容 |
 |---|---|
-| `07-development-process/01-documents-and-slices.md` | 文書と、機能の切り分け |
-| `07-development-process/02-working-with-ai.md` | AI との開発 |
+| [文書と、機能の切り分け](07-development-process/01-documents-and-slices.md) | 文書ごとの問い、IDでたどる方法、スライス、捨てる文書と残す文書、ADR |
+| [AI との開発](07-development-process/02-working-with-ai.md) | 指示の3つの置き場所、開発者が決めること、作成とレビューの分離、承認でつなぐリレー |
 
 ## 読み方の約束
 

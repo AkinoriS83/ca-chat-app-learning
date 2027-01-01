@@ -270,7 +270,7 @@ GitHub Actions には、変わったファイルによって実行しない指�
 - **手元で通っても、GitHub で落ちることがある。** 作業中のファイルは手元にしかありません。コミットし忘れると、GitHub では「ファイルがない」ことになります。
 - **途中で止まったら、そのターゲットだけを動かす。** `make server-lint` のように単独で動かせます。直した後に、全体を通します。
 - **CI の機械の Docker と `make` の版は、固定されていない。** ランナーのイメージが決めます(ADR-0006「帰結」)。
-- **`.github/workflows/` には、`check.yml` のほかに `relay*.yml` もある。** 検査ではなく、開発の工程をつなぐ仕組みです。`07-development-process/02-working-with-ai.md` で扱います。
+- **`.github/workflows/` には、`check.yml` のほかに `relay*.yml` もある。** 検査ではなく、開発の工程をつなぐ仕組みです。[AI との開発](../07-development-process/02-working-with-ai.md#リレー-工程を承認でつなぐ)で扱います。
 
 ## 次に読む資料
 

@@ -376,4 +376,4 @@ docker compose --profile check run --rm api-doc go test ./...
 
 ## 次に読む資料
 
-品質と道具の資料は、ここまでです。文書と AI を使った開発の進め方は、`07-development-process/01-documents-and-slices.md`(準備中)で扱います。
+品質と道具の資料は、ここまでです。文書と AI を使った開発の進め方は、[文書と、機能の切り分け](../07-development-process/01-documents-and-slices.md)から扱います。

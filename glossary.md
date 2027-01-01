@@ -2,7 +2,12 @@
 
 ca-chat-app の文書とコードで使う言葉を、一般の呼び方と対応させます。資料の中では、ca-chat-app の呼び方を使います。
 
-各資料を書くときに、語を加えていきます。今あるのは、`01-overview/`、`02-clean-architecture/`、`03-server/`、`04-security/`、`05-client/`、`06-quality-and-tools/` に出てくる語です。
+探すときは、ページの中を検索するのが早道です。分野ごとに並べています。
+
+- [Clean Architecture の用語](#clean-architecture-の用語)、[層と部品](#層と部品)
+- [サーバーの技術](#サーバーの技術の用語)、[セキュリティ](#セキュリティの用語)、[クライアント](#クライアントの用語)、[品質と道具](#品質と道具の用語)
+- [アプリの用語](#アプリの用語): 「秘密」「端末」「案内」など、ca-chat-app に独自の言い方
+- [開発の進め方の用語](#開発の進め方の用語)、[IDの読み方](#idの読み方)
 
 ## Clean Architecture の用語
 
@@ -26,6 +31,7 @@ ca-chat-app の文書とコードで使う言葉を、一般の呼び方と対�
 | ハンドラー | Controller | 入力側のアダプターのうち、HTTP の要求を受けるもの | `httpapi` |
 | アダプター(出力側) | 保管については Repository や Gateway の実装 | 出力ポートを実装する部品 | `pgstore`、`memdelivery` など |
 | 組み立て | Composition Root、Main | 部品を作ってつなぎ、起動する場所([説明](02-clean-architecture/09-composition-root.md)) | `app`、`cmd/server` |
+| 依存の注入 | dependency injection | 使う部品を、自分で作らずに外から受け取ること。ca-chat-app では、道具を使わず手で書く([説明](02-clean-architecture/09-composition-root.md#appnew-部品をつなぐ)) | `app` |
 | 起動点 | main、エントリーポイント | プログラムが始まる場所。起動時の指定を読み、`app.New` を呼ぶ | `cmd/server` |
 | 口 | interface | 呼ぶ側に見せるインターフェイス。「入力ポートの口」「端末へ届ける口」のように使う | — |
 | 操作の約束 | contract | 出力ポートのコメントに書いた、実装が守ること([説明](02-clean-architecture/04-ports.md#操作の約束)) | `outport` |
@@ -36,6 +42,7 @@ ca-chat-app の文書とコードで使う言葉を、一般の呼び方と対�
 | 詰め替え | mapping | 同じ内容を、境界ごとの別の型に写すこと([説明](02-clean-architecture/06-inbound-adapters.md#詰め替えは2回ある)) | `httpapi`、`usecase` |
 | 確定、取り消し | コミット、ロールバック | トランザクションの書き込みを残すこと、なかったことにすること([説明](02-clean-architecture/07-outbound-adapter-pgstore.md#確定の範囲)) | `pgstore` |
 | 排他 | ロック | ほかの処理を待たせて、割り込みを防ぐこと。コードのコメントで使う。この資料では「ロック」 | `pgstore`、`memdelivery`、`memlimit` |
+| 計数 | counter | 要求や失敗の回数を、期間の中で数えること([説明](02-clean-architecture/08-outbound-adapters-others.md#memlimit-頻度と失敗の計数)) | `memlimit` |
 | 待ち行列 | queue | 端末へ書き込む前に、届ける内容を溜めておく場所([説明](02-clean-architecture/06-inbound-adapters.md#口は待たせない)) | `httpapi` の `streamSink` |
 | 偽の実装 | fake、stub | テストで、インターフェイスの向こう側の代わりに使う実装。ライブラリを使わずに手で書く([説明](02-clean-architecture/12-testing-by-layer.md)) | 各層の `fakes_test.go` など |
 | 通しのテスト | 統合テスト | ハンドラーから保管までを、本物どうしでつないで動かすテスト([説明](02-clean-architecture/12-testing-by-layer.md#apptest-全部つないで動かす)) | `apptest` |
@@ -47,12 +54,15 @@ ca-chat-app の文書とコードで使う言葉を、一般の呼び方と対�
 
 | 用語 | 一般の呼び方 | 意味 | 詳しい資料 |
 |---|---|---|---|
+| パッケージ | package | Go のコードをまとめる単位。1つのディレクトリが1つに当たる | [Go](03-server/01-go-language.md#1つのディレクトリが1つのパッケージ) |
 | ゼロ値 | zero value | Go の変数が、初期化しなくても持つ値。数は `0`、ポインターは `nil` | [Go](03-server/01-go-language.md#ゼロ値) |
 | goroutine | 軽量スレッドに近い | Go で、並行に動く処理の流れ | [Go](03-server/01-go-language.md#goroutine) |
 | データ競合 | data race | 複数の goroutine が、順序を付けずに同じ変数へ触れる誤り | [Go](03-server/01-go-language.md#共有するものはロックで守る) |
 | 経路 | ルート(route) | メソッドとパスの組。どのハンドラーが受けるかを決める | [HTTP の API](03-server/02-http-api.md#経路) |
 | 符号 | エラーコード | 応答の `error` に入れる、拒否と失敗の種類。WebSocket では、接続を閉じる理由の番号 | [HTTP の API](03-server/02-http-api.md#応答を書く)、[WebSocket](03-server/03-websocket.md#閉じる符号) |
 | ハンドシェイク | opening handshake | HTTP の要求から、WebSocket の接続に切り替える手続き | [WebSocket](03-server/03-websocket.md#接続を始める-ハンドシェイク) |
+| 制約 | constraint | 表に入れてよい値の決まり。守らない書き込みは、データベースが断る | [PostgreSQL](03-server/04-postgresql-and-pgx.md#制約-守れないものは入らない) |
+| 索引 | index | 行を速く探すために、別に並べておくもの | [PostgreSQL](03-server/04-postgresql-and-pgx.md#索引-探し方に合わせて並べておく) |
 | 続きの位置 | カーソル、キーセット方式 | 一覧の続きを、件数ではなく、最後に読んだものの値で示すもの | [PostgreSQL](03-server/04-postgresql-and-pgx.md#続きの位置-offset-を使わない) |
 | 分離レベル | isolation level | 同時に動くトランザクションの書き込みが、互いにどう見えるかの決まり | [トランザクション](03-server/05-transactions-and-locking.md#read-committed-文ごとに確定したものを見る) |
 | 行ロック | row-level lock | 1つの行に取るロック。`FOR UPDATE`、`FOR SHARE` など | [トランザクション](03-server/05-transactions-and-locking.md#順番に通す-for-update) |
@@ -137,14 +147,41 @@ ca-chat-app の文書とコードで使う言葉を、一般の呼び方と対�
 
 ## 開発の進め方の用語
 
-| 用語 | 意味 |
-|---|---|
-| ADR | Architecture Decision Record。設計の判断を1件ずつ残した文書 |
-| 仮説 | ca-chat-app が実践している考え。[ca-chat-app とは](01-overview/01-what-is-ca-chat-app.md#試している仮説)で説明 |
-| YAGNI | You Aren't Gonna Need It。推測した機能を、先回りして作らないという考え方 |
-| ウォーキングスケルトン | 端から端まで動く、最小の形。最初に作る |
-| スライス | 機能を、画面から保管先まで縦に切った、開発の単位 |
-| 観察記録 | 構造が妨げや助けになった出来事の記録。`O-17` のような番号が付く([説明](02-clean-architecture/13-tradeoffs.md#観察記録25件から読めること)) |
-| パススルー | 判定を持たず、出力ポートの1つの操作に任せるだけのユースケース([説明](02-clean-architecture/13-tradeoffs.md#ほとんど何もしないユースケース)) |
-| 項目のID | `AUTH-03`、`MSG-07` など。[仕様](../../../ca-chat-app/blob/v0.1.0/docs/spec.md)の項目を指す。CMN は共通、AUTH は利用者と認証、CNV は会話、MSG はメッセージ、LNG は表示言語 |
-| 水準のID | `SEC-2`、`PERF-3` など。[企画書](../../../ca-chat-app/blob/v0.1.0/docs/project-plan.md)の非機能要件を指す |
+| 用語 | 一般の呼び方 | 意味 | 詳しい資料 |
+|---|---|---|---|
+| 仮説 | — | ca-chat-app が実践している考え。構造だけは YAGNI の例外とし、先に作る | [ca-chat-app とは](01-overview/01-what-is-ca-chat-app.md#試している仮説) |
+| YAGNI | You Aren't Gonna Need It | 推測した機能を、先回りして作らないという考え方 | [ca-chat-app とは](01-overview/01-what-is-ca-chat-app.md#試している仮説) |
+| フェーズ、マイルストーン | — | 開発の段階。フェーズ1〜4と、その前のウォーキングスケルトンがある | [ca-chat-app とは](01-overview/01-what-is-ca-chat-app.md#開発の段階) |
+| ウォーキングスケルトン | walking skeleton | 端から端まで動く、最小の形。最初に作る | [ca-chat-app とは](01-overview/01-what-is-ca-chat-app.md#開発の段階) |
+| スライス | vertical slice | 機能を、画面から保管先まで縦に切った、開発の単位 | [文書と切り分け](07-development-process/01-documents-and-slices.md#機能を縦に切る) |
+| 工程 | — | スライスの中の段階。仕様、ADR、詳細設計、実装など | [文書と切り分け](07-development-process/01-documents-and-slices.md#1つのスライスの進め方) |
+| 動作検証 | 手動テスト、受け入れの確認 | 開発者が、ブラウザで動きを確かめること | [文書と切り分け](07-development-process/01-documents-and-slices.md#1つのスライスの進め方) |
+| 完了の処理 | — | スライスの終わりに、残す内容を移し、捨てる文書を消すこと | [文書と切り分け](07-development-process/01-documents-and-slices.md#捨てる文書と残す文書) |
+| 仕様 | specification | システムが今、どう振る舞うと決めているかを書いた文書。1つだけある | [文書と切り分け](07-development-process/01-documents-and-slices.md#文書ごとに答える問いが違う) |
+| 未決の事項 | — | 仕様の中の、まだ決めていないことと、いつ決めるかの一覧 | [文書と切り分け](07-development-process/01-documents-and-slices.md#作らないことも書いておく) |
+| 検討書 | — | 仕様をそう決めた理由と、確かめ方を書いた文書。スライスが終わると捨てる | [文書と切り分け](07-development-process/01-documents-and-slices.md#捨てる文書と残す文書) |
+| 詳細設計 | design doc に近い | これからどう実装するかを書いた文書。スライスが終わると捨てる | [文書と切り分け](07-development-process/01-documents-and-slices.md#捨てる文書と残す文書) |
+| アーキテクチャ概要 | — | コードが今、どうなっているかを書いた文書。1つだけある | [文書と切り分け](07-development-process/01-documents-and-slices.md#文書ごとに答える問いが違う) |
+| ADR | Architecture Decision Record | 設計の判断を1件ずつ残した文書 | [文書と切り分け](07-development-process/01-documents-and-slices.md#adr-判断を1件ずつ残す) |
+| active、frozen | 一般には accepted、superseded など | ADRの状態。active は書き直してよく、frozen は書き換えない | [文書と切り分け](07-development-process/01-documents-and-slices.md#書き換えてよい期間がある) |
+| 観察記録 | — | 構造が妨げや助けになった出来事の記録。`O-17` のような番号が付く | [得たものと、払ったもの](02-clean-architecture/13-tradeoffs.md#観察記録25件から読めること) |
+| パススルー | pass-through | 判定を持たず、出力ポートの1つの操作に任せるだけのユースケース | [得たものと、払ったもの](02-clean-architecture/13-tradeoffs.md#ほとんど何もしないユースケース) |
+| セッション(AI) | session | AI との1回の会話のまとまり。ログイン状態の意味の「セッション」とは別 | [AI との開発](07-development-process/02-working-with-ai.md#ai-は前回の会話を覚えていない) |
+| `CLAUDE.md` | — | Claude Code が、セッションの始まりに毎回読む指示 | [AI との開発](07-development-process/02-working-with-ai.md#指示を3つの場所に分ける) |
+| rules | — | `.claude/rules/` の指示。当てはまるファイルに触れた時に読み込まれる | [AI との開発](07-development-process/02-working-with-ai.md#rules-触れるファイルで決まる) |
+| スキル | skill | `.claude/skills/` の手順。`/slice` のように呼び出す | [AI との開発](07-development-process/02-working-with-ai.md#skills-呼んだときだけ働く) |
+| セクション | — | スキル `slice` の、1回の呼び出しで行う仕事の単位 | [AI との開発](07-development-process/02-working-with-ai.md#作る人と確かめる人を分ける) |
+| リレー | — | セクションを GitHub Actions の上で順につなぎ、承認のたびに止める仕組み | [AI との開発](07-development-process/02-working-with-ai.md#リレー-工程を承認でつなぐ) |
+| 環境(GitHub) | environment | GitHub Actions のジョブに、承認などの条件を付ける仕組み | [AI との開発](07-development-process/02-working-with-ai.md#承認のコメントが答えになる) |
+
+## IDの読み方
+
+| 形 | 指すもの | 定めている文書 |
+|---|---|---|
+| `CMN-`、`AUTH-`、`CNV-`、`MSG-`、`LNG-` | 仕様の項目。順に、共通、利用者と認証、会話、メッセージ、表示言語 | [仕様](../../../ca-chat-app/blob/v0.1.0/docs/spec.md) |
+| `UC-` | ユースケース。後ろの「A1」は代替フロー、「E1」は例外フロー | [ユースケース記述](../../../ca-chat-app/blob/v0.1.0/docs/use-cases.md) |
+| `D-`、`R-` | ユースケースを書くときに判断したことと、共通の規則 | 同上 |
+| `SEC-`、`AC-`、`PERF-`、`OPS-`、`PRV-` | 満たす水準。順に、セキュリティ、アクセスコントロール、性能と規模、運用、プライバシー | [企画書](../../../ca-chat-app/blob/v0.1.0/docs/project-plan.md) |
+| `ADR-` | 設計の判断 | [ADRの一覧](../../../ca-chat-app/blob/v0.1.0/docs/adr/index.md) |
+| `O-` | 観察記録の項目 | [観察記録](../../../ca-chat-app/blob/v0.1.0/docs/observations.md) |
+| `DD-` | 詳細設計で判断したこと。文書は捨てられていて、コミットの本文にだけ出てくる | [読み方](07-development-process/01-documents-and-slices.md#消したものを読む) |
