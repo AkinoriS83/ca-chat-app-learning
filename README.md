@@ -1,0 +1,120 @@
+# ca-chat-app 学習資料
+
+[ca-chat-app](../../../ca-chat-app/tree/v0.1.0) を題材に、Clean Architecture と、それを支える技術を学ぶための資料です。考え方を短く説明し、実際に動くコードで確かめながら進みます。
+
+- **読む人**: 何らかの言語で開発した経験があり、Go と Clean Architecture は学び始めの人
+- **対象の版**: ca-chat-app の `v0.1.0`(コミット `98fbd54`)。コードへのリンクも引用も、この版のものです
+- **中心**: `02-clean-architecture/`。ほかの分野は、そこから必要に応じて読めます
+
+資料は作成中です。下の目次で、リンクになっていないものは準備中です。
+
+## 学ぶ順
+
+1. `01-overview/` で、何を作っているか、どう動いているかをつかむ。
+2. `02-clean-architecture/` を、番号の順に読む。Go のコードが読みにくければ、先に `03-server/01-go-language.md` を見る。
+3. 残りは、興味のある分野から読む。
+
+ca-chat-app を手元で動かしておくと、理解しやすくなります([動かしてみる](01-overview/01-what-is-ca-chat-app.md#動かしてみる))。
+
+言葉に迷ったら[用語集](glossary.md)を見てください。ca-chat-app は「認証に用いる秘密」(パスワード)のような独自の言い方をします。
+
+## 目次
+
+### 01-overview 全体像
+
+| 資料 | 内容 |
+|---|---|
+| [ca-chat-app とは](01-overview/01-what-is-ca-chat-app.md) | 目的と仮説、開発の段階、`v0.1.0` で動く機能 |
+| [システムの全体像](01-overview/02-system-overview.md) | 実行時の構成、リポジトリの配置、技術の一覧 |
+
+### 02-clean-architecture Clean Architecture
+
+| 資料 | 内容 |
+|---|---|
+| [Clean Architecture の考え方](02-clean-architecture/01-concepts.md) | 関心の分離、依存規則、依存性逆転、飛ばし禁止 |
+| [層とパッケージ](02-clean-architecture/02-layers-and-packages.md) | 7つの層、`import` してよい相手、呼び出しの向きと依存の向き |
+| `02-clean-architecture/03-domain.md` | ドメインの型と検証 |
+| `02-clean-architecture/04-ports.md` | 入力ポートと出力ポート、境界のデータ構造 |
+| `02-clean-architecture/05-usecase.md` | ユースケースの手順の共通形 |
+| `02-clean-architecture/06-inbound-adapters.md` | 入力側のアダプター。HTTP と、時間で動くもの |
+| `02-clean-architecture/07-outbound-adapter-pgstore.md` | 保管のアダプター |
+| `02-clean-architecture/08-outbound-adapters-others.md` | 配信、計数、秘密の計算、メール、記録のアダプター |
+| `02-clean-architecture/09-composition-root.md` | 組み立て、起動と停止 |
+| `02-clean-architecture/10-follow-a-request.md` | 要求を追って、全層を通して読む |
+| `02-clean-architecture/11-enforcing-structure.md` | 構造を検査で守る |
+| `02-clean-architecture/12-testing-by-layer.md` | 層ごとのテスト |
+| `02-clean-architecture/13-tradeoffs.md` | 得たものと払ったもの、採らなかった案 |
+| `02-clean-architecture/14-exercises.md` | 変更の練習 |
+
+### 03-server サーバーの技術
+
+| 資料 | 内容 |
+|---|---|
+| `03-server/01-go-language.md` | このコードを読むための Go |
+| `03-server/02-http-api.md` | HTTP の API |
+| `03-server/03-websocket.md` | WebSocket による配信 |
+| `03-server/04-postgresql-and-pgx.md` | PostgreSQL と pgx |
+| `03-server/05-transactions-and-locking.md` | トランザクションとロック |
+| `03-server/06-mail-and-logging.md` | メールとログ |
+
+### 04-security セキュリティ
+
+| 資料 | 内容 |
+|---|---|
+| `04-security/01-password-storage.md` | パスワードの保管 |
+| `04-security/02-session-and-cookie.md` | ログイン状態と Cookie |
+| `04-security/03-cross-origin-defense.md` | 別のサイトからの要求への防御 |
+| `04-security/04-tokens-and-links.md` | メールのリンクと一時的な資格 |
+| `04-security/05-rate-limit-and-information-leak.md` | 頻度の上限と、情報の漏れ |
+
+### 05-client クライアント
+
+| 資料 | 内容 |
+|---|---|
+| `05-client/01-svelte-typescript-vite.md` | Svelte、TypeScript、Vite |
+| `05-client/02-client-structure.md` | クライアントの分け方 |
+| `05-client/03-state-and-realtime.md` | 状態と即時の反映 |
+| `05-client/04-i18n.md` | 多言語対応 |
+
+### 06-quality-and-tools 品質と道具
+
+| 資料 | 内容 |
+|---|---|
+| `06-quality-and-tools/01-test-tools.md` | テストの道具 |
+| `06-quality-and-tools/02-static-analysis.md` | 静的な検査 |
+| `06-quality-and-tools/03-docker-and-compose.md` | Docker と Compose |
+| `06-quality-and-tools/04-make-and-ci.md` | Make と GitHub Actions |
+| `06-quality-and-tools/05-api-doc-generator.md` | API のドキュメントを作る道具 |
+
+### 07-development-process 開発の進め方
+
+| 資料 | 内容 |
+|---|---|
+| `07-development-process/01-documents-and-slices.md` | 文書と、機能の切り分け |
+| `07-development-process/02-working-with-ai.md` | AI との開発 |
+
+## 読み方の約束
+
+**根拠の書き分け。** 説明の根拠は3種類あり、次のように見分けられます。
+
+| 根拠 | 見分け方 |
+|---|---|
+| 一般論 | 記事や公式の文書へのリンクと、確かめた日がある |
+| ca-chat-app の決定 | ADR、仕様、仮説などの文書へのリンクがある |
+| この資料の著者の解釈 | 文の終わりに「(解釈)」とある |
+
+**コードの引用。** 引用の直前に、元の行へのリンクがあります。引用は原文のままで、省いた箇所には `…(略)` と書きます。コードのコメントは読点が多めですが、これも原文のままです。
+
+**項目のID。** コードのコメントには `AUTH-03` や `MSG-07` のようなIDが出てきます。[仕様](../../../ca-chat-app/blob/v0.1.0/docs/spec.md)の項目を指し、「なぜこの処理があるか」をたどれます。
+
+**リンク。** ca-chat-app へのリンクは、GitHub の上で開くことを前提にした相対リンクです。VS Code などの手元のプレビューでは開けません。
+
+## 資料を直すとき
+
+リンクと引用は、スクリプトで検査します。ca-chat-app を隣のディレクトリに置いて実行します。Python 3 の標準ライブラリだけで動きます。
+
+```text
+python3 scripts/check-links.py
+```
+
+ca-chat-app が別の場所にある場合は、`--app <場所>` を付けます。
