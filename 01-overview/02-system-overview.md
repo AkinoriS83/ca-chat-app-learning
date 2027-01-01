@@ -118,16 +118,16 @@ ADR(Architecture Decision Record)は、設計の判断を1件ずつ残す文書�
 
 | 技術 | 版 | 使い道 | 資料 |
 |---|---|---|---|
-| Go | 1.27(ビルドは 1.27.5) | サーバーの言語 | `03-server/01-go-language.md` |
-| `net/http` | 標準ライブラリ | HTTP の受け付け、経路の振り分け | `03-server/02-http-api.md` |
-| `encoding/json/v2` | 標準ライブラリ | JSON の読み書き | `03-server/02-http-api.md` |
-| `github.com/coder/websocket` | v1.8.17 | 即時の配信 | `03-server/03-websocket.md` |
-| PostgreSQL | 19.0 | 保管先 | `03-server/04-postgresql-and-pgx.md` |
-| `database/sql`、`github.com/jackc/pgx/v5` | 標準ライブラリ、v5.14.1 | PostgreSQL への接続 | `03-server/04-postgresql-and-pgx.md` |
-| トランザクションとロック | — | 同時に届く要求の扱い | `03-server/05-transactions-and-locking.md` |
-| `net/smtp`、`mime` | 標準ライブラリ | メールの送信 | `03-server/06-mail-and-logging.md` |
-| Mailpit | v1.35.1 | ローカルのメールの受け口 | `03-server/06-mail-and-logging.md` |
-| `log/slog` | 標準ライブラリ | 記録(ログ) | `03-server/06-mail-and-logging.md` |
+| Go | 1.27(ビルドは 1.27.5) | サーバーの言語 | [このコードを読むための Go](../03-server/01-go-language.md) |
+| `net/http` | 標準ライブラリ | HTTP の受け付け、経路の振り分け | [HTTP の API](../03-server/02-http-api.md) |
+| `encoding/json/v2` | 標準ライブラリ | JSON の読み書き | [HTTP の API](../03-server/02-http-api.md) |
+| `github.com/coder/websocket` | v1.8.17 | 即時の配信 | [WebSocket による配信](../03-server/03-websocket.md) |
+| PostgreSQL | 19.0 | 保管先 | [PostgreSQL と pgx](../03-server/04-postgresql-and-pgx.md) |
+| `database/sql`、`github.com/jackc/pgx/v5` | 標準ライブラリ、v5.14.1 | PostgreSQL への接続 | [PostgreSQL と pgx](../03-server/04-postgresql-and-pgx.md) |
+| トランザクションとロック | — | 同時に届く要求の扱い | [トランザクションとロック](../03-server/05-transactions-and-locking.md) |
+| `net/smtp`、`mime` | 標準ライブラリ | メールの送信 | [メールとログ](../03-server/06-mail-and-logging.md) |
+| Mailpit | v1.35.1 | ローカルのメールの受け口 | [メールとログ](../03-server/06-mail-and-logging.md) |
+| `log/slog` | 標準ライブラリ | 記録(ログ) | [メールとログ](../03-server/06-mail-and-logging.md) |
 
 ### セキュリティ
 

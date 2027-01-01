@@ -11,7 +11,7 @@
 ## 学ぶ順
 
 1. `01-overview/` で、何を作っているか、どう動いているかをつかむ。
-2. `02-clean-architecture/` を、番号の順に読む。Go のコードが読みにくければ、先に `03-server/01-go-language.md` を見る。
+2. `02-clean-architecture/` を、番号の順に読む。Go のコードが読みにくければ、先に[このコードを読むための Go](03-server/01-go-language.md)を見る。
 3. 残りは、興味のある分野から読む。
 
 ca-chat-app を手元で動かしておくと、理解しやすくなります([動かしてみる](01-overview/01-what-is-ca-chat-app.md#動かしてみる))。
@@ -50,12 +50,12 @@ ca-chat-app を手元で動かしておくと、理解しやすくなります([
 
 | 資料 | 内容 |
 |---|---|
-| `03-server/01-go-language.md` | このコードを読むための Go |
-| `03-server/02-http-api.md` | HTTP の API |
-| `03-server/03-websocket.md` | WebSocket による配信 |
-| `03-server/04-postgresql-and-pgx.md` | PostgreSQL と pgx |
-| `03-server/05-transactions-and-locking.md` | トランザクションとロック |
-| `03-server/06-mail-and-logging.md` | メールとログ |
+| [このコードを読むための Go](03-server/01-go-language.md) | パッケージ、型、エラー、`context`、goroutine とチャネル |
+| [HTTP の API](03-server/02-http-api.md) | 経路の振り分け、JSON の読み取り、応答の形、配布物と `Cache-Control` |
+| [WebSocket による配信](03-server/03-websocket.md) | ハンドシェイク、接続を扱う goroutine、待ち行列、閉じる符号 |
+| [PostgreSQL と pgx](03-server/04-postgresql-and-pgx.md) | 表、制約、索引、続きの位置、Go から文を送る道 |
+| [トランザクションとロック](03-server/05-transactions-and-locking.md) | 割り込みに気付く条件、`FOR UPDATE` と `FOR SHARE`、デッドロック、送り直し |
+| [メールとログ](03-server/06-mail-and-logging.md) | SMTP のやり取り、メールの形、Mailpit、ログに残すものと残さないもの |
 
 ### 04-security セキュリティ
 

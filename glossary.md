@@ -2,7 +2,7 @@
 
 ca-chat-app の文書とコードで使う言葉を、一般の呼び方と対応させます。資料の中では、ca-chat-app の呼び方を使います。
 
-各資料を書くときに、語を加えていきます。今あるのは、`01-overview/` と `02-clean-architecture/` に出てくる語です。
+各資料を書くときに、語を加えていきます。今あるのは、`01-overview/`、`02-clean-architecture/`、`03-server/` に出てくる語です。
 
 ## Clean Architecture の用語
 
@@ -42,6 +42,23 @@ ca-chat-app の文書とコードで使う言葉を、一般の呼び方と対�
 | 構造の検査 | アーキテクチャのテスト | 層の決まりへの違反を、道具で見つけること([説明](02-clean-architecture/11-enforcing-structure.md)) | `server/.go-arch-lint.yml`、`server/.golangci.yml` |
 | 組(2人の組) | — | 1on1会話の2人。渡す順によらず同じ値になる | `domain` の `Pair` |
 | 再現 | reconstitution、restore | 保管した値からドメインの値を作り直すこと。検証をやり直さない([説明](02-clean-architecture/03-domain.md#再現-保管した値を検証せずに戻す)) | `domain` の `Restore…` |
+
+## サーバーの技術の用語
+
+| 用語 | 一般の呼び方 | 意味 | 詳しい資料 |
+|---|---|---|---|
+| ゼロ値 | zero value | Go の変数が、初期化しなくても持つ値。数は `0`、ポインターは `nil` | [Go](03-server/01-go-language.md#ゼロ値) |
+| goroutine | 軽量スレッドに近い | Go で、並行に動く処理の流れ | [Go](03-server/01-go-language.md#goroutine) |
+| データ競合 | data race | 複数の goroutine が、順序を付けずに同じ変数へ触れる誤り | [Go](03-server/01-go-language.md#共有するものはロックで守る) |
+| 経路 | ルート(route) | メソッドとパスの組。どのハンドラーが受けるかを決める | [HTTP の API](03-server/02-http-api.md#経路) |
+| 符号 | エラーコード | 応答の `error` に入れる、拒否と失敗の種類。WebSocket では、接続を閉じる理由の番号 | [HTTP の API](03-server/02-http-api.md#応答を書く)、[WebSocket](03-server/03-websocket.md#閉じる符号) |
+| ハンドシェイク | opening handshake | HTTP の要求から、WebSocket の接続に切り替える手続き | [WebSocket](03-server/03-websocket.md#接続を始める-ハンドシェイク) |
+| 続きの位置 | カーソル、キーセット方式 | 一覧の続きを、件数ではなく、最後に読んだものの値で示すもの | [PostgreSQL](03-server/04-postgresql-and-pgx.md#続きの位置-offset-を使わない) |
+| 分離レベル | isolation level | 同時に動くトランザクションの書き込みが、互いにどう見えるかの決まり | [トランザクション](03-server/05-transactions-and-locking.md#read-committed-文ごとに確定したものを見る) |
+| 行ロック | row-level lock | 1つの行に取るロック。`FOR UPDATE`、`FOR SHARE` など | [トランザクション](03-server/05-transactions-and-locking.md#順番に通す-for-update) |
+| デッドロック | deadlock | 互いに相手のロックを待ち、どちらも進めなくなること | [トランザクション](03-server/05-transactions-and-locking.md#デッドロック-取る順をそろえる) |
+| 受け口 | メールサーバー | 送ったメールを受け取る相手。開発環境では Mailpit | [メールとログ](03-server/06-mail-and-logging.md#誰に送るのか-mailpit) |
+| 記録 | ログ | サーバーが出力する出来事の行 | [メールとログ](03-server/06-mail-and-logging.md#ログ) |
 
 ## アプリの用語
 

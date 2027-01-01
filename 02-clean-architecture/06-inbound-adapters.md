@@ -106,7 +106,7 @@ func (h *Handler) editProfile(w http.ResponseWriter, r *http.Request) {
 
 URL、メソッド、入力ポートがほぼ1対1で並びます。経路の一覧は[アーキテクチャ概要](../../../../ca-chat-app/blob/v0.1.0/docs/architecture.md)「経路」にもあります。
 
-`h.api` と `h.sameOriginOnly` は、ハンドラーを包んで前置きの確認を加える関数です。書き方の詳細は `03-server/02-http-api.md` で扱います。
+`h.api` と `h.sameOriginOnly` は、ハンドラーを包んで前置きの確認を加える関数です。書き方の詳細は [HTTP の API](../03-server/02-http-api.md) で扱います。
 
 ## ハンドラーが判定してよいこと
 
@@ -327,7 +327,7 @@ func (s *streamSink) Deliver(out inport.DeliveryOutput) {
 
 `select` に `default` があるので、待ち行列がいっぱいでも止まりません。いっぱいになった接続は、あふれた印を付けて閉じます。通信の遅い1人のために、送信した人を待たせないためです([ADR-0005](../../../../ca-chat-app/blob/v0.1.0/docs/adr/0005-delivery-destination-registry.md)「決定」)。
 
-WebSocket に書き込むのは、接続ごとに動く別の goroutine です。詳しくは `03-server/03-websocket.md` で扱います。
+WebSocket に書き込むのは、接続ごとに動く別の goroutine です。詳しくは [WebSocket による配信](../03-server/03-websocket.md) で扱います。
 
 ### 期限の時点に閉じるのは、判定ではないのか
 

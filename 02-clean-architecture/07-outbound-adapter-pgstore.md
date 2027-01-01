@@ -15,7 +15,7 @@
 
 [pgstore](../../../../ca-chat-app/tree/v0.1.0/server/internal/adapter/pgstore) は、データを PostgreSQL に保管します。6つの出力側のアダプターの中で最も大きく、出力ポートの操作44のうち29を受け持ちます。
 
-この資料では、SQL の文法やロックの仕組みには深入りしません。層から見て「何がどこにあるか」を追います。PostgreSQL の側の話は `03-server/04-postgresql-and-pgx.md` と `03-server/05-transactions-and-locking.md` で扱います。
+この資料では、SQL の文法やロックの仕組みには深入りしません。層から見て「何がどこにあるか」を追います。PostgreSQL の側の話は [PostgreSQL と pgx](../03-server/04-postgresql-and-pgx.md) と [トランザクションとロック](../03-server/05-transactions-and-locking.md) で扱います。
 
 ## 1つの型が、3つのポートを実装する
 
@@ -291,7 +291,7 @@ func (d *DB) InTx(ctx context.Context, fn func(tx *Tx) error) error {
 
 アダプターは、**渡された値と同じかどうか**しか見ていません。「パスワードが正しいか」は知りません。断るのか、やり直すのかも決めません。種類を返すだけです。
 
-ログインは少し違います。利用者の行を書き換えないので、条件を付けて読み、確定するまでほかの操作に書き換えさせないロック(`FOR SHARE`)を取ります([sessions.go の ReplaceSession](../../../../ca-chat-app/blob/v0.1.0/server/internal/adapter/pgstore/sessions.go))。ロックを取る順とデッドロックは `03-server/05-transactions-and-locking.md` で扱います。
+ログインは少し違います。利用者の行を書き換えないので、条件を付けて読み、確定するまでほかの操作に書き換えさせないロック(`FOR SHARE`)を取ります([sessions.go の ReplaceSession](../../../../ca-chat-app/blob/v0.1.0/server/internal/adapter/pgstore/sessions.go))。ロックを取る順とデッドロックは [トランザクションとロック](../03-server/05-transactions-and-locking.md) で扱います。
 
 ### 3: 重複を許さない制約
 
