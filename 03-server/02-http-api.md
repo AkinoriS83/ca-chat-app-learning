@@ -364,7 +364,7 @@ Web フレームワークを使わない理由は、[入力側のアダプター
 - **`http.Error` は使わない。** 文字だけの応答になり、`{"error": …}` の形から外れます。
 - **画面のファイルの 404 は、JSON ではない。** `/assets/none.js` は標準ライブラリが応答するので、`404 page not found` という文字です。
 
-API の一覧は、ca-chat-app のディレクトリで `make api-doc` を実行すると、コードから作れます。
+API の一覧は、ca-chat-app のディレクトリで `make api-doc` を実行すると、コードから作れます([仕組み](../06-quality-and-tools/05-api-doc-generator.md))。
 
 ## 次に読む資料
 

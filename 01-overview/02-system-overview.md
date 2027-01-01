@@ -154,18 +154,18 @@ ADR(Architecture Decision Record)は、設計の判断を1件ずつ残す文書�
 | 技術 | 版 | 使い道 | 資料 |
 |---|---|---|---|
 | go-arch-lint | v1.19.3 | 層の間の `import` の検査 | [構造を検査で守る](../02-clean-architecture/11-enforcing-structure.md) |
-| golangci-lint(depguard を含む) | v2.16.0 | サーバーの静的な検査 | `06-quality-and-tools/02-static-analysis.md` |
-| `go test`、`net/http/httptest` | 標準の仕組み | サーバーのテスト | `06-quality-and-tools/01-test-tools.md` |
-| Vitest | 5.1.2 | クライアントのテスト | `06-quality-and-tools/01-test-tools.md` |
-| Playwright | 1.66.1 | 全体を通すテスト | `06-quality-and-tools/01-test-tools.md` |
-| svelte-check | 4.8.2 | クライアントの型の検査 | `06-quality-and-tools/02-static-analysis.md` |
-| ESLint | 10.17.0 | クライアントの静的な検査 | `06-quality-and-tools/02-static-analysis.md` |
-| gitleaks | v8.30.1 | 秘密がリポジトリに入っていないかの検査 | `06-quality-and-tools/02-static-analysis.md` |
-| Docker、Docker Compose | 指定なし | 起動、ビルド、検査をすべてコンテナで行う | `06-quality-and-tools/03-docker-and-compose.md` |
-| Node.js | 26.15.1 | クライアントのビルドと検査 | `06-quality-and-tools/03-docker-and-compose.md` |
-| GNU Make | 指定なし | 検査とテストの手順をまとめる | `06-quality-and-tools/04-make-and-ci.md` |
-| GitHub Actions | — | プルリクエストでの検査 | `06-quality-and-tools/04-make-and-ci.md` |
-| `go/ast`、`go/types` | 標準ライブラリ | API のドキュメントを作る道具 | `06-quality-and-tools/05-api-doc-generator.md` |
+| golangci-lint(depguard を含む) | v2.16.0 | サーバーの静的な検査 | [静的な検査](../06-quality-and-tools/02-static-analysis.md) |
+| `go test`、`net/http/httptest` | 標準の仕組み | サーバーのテスト | [テストの道具](../06-quality-and-tools/01-test-tools.md) |
+| Vitest | 5.1.2 | クライアントのテスト | [テストの道具](../06-quality-and-tools/01-test-tools.md) |
+| Playwright | 1.66.1 | 全体を通すテスト | [テストの道具](../06-quality-and-tools/01-test-tools.md) |
+| svelte-check | 4.8.2 | クライアントの型の検査 | [静的な検査](../06-quality-and-tools/02-static-analysis.md) |
+| ESLint | 10.17.0 | クライアントの静的な検査 | [静的な検査](../06-quality-and-tools/02-static-analysis.md) |
+| gitleaks | v8.30.1 | 秘密がリポジトリに入っていないかの検査 | [静的な検査](../06-quality-and-tools/02-static-analysis.md) |
+| Docker、Docker Compose | 指定なし | 起動、ビルド、検査をすべてコンテナで行う | [Docker と Compose](../06-quality-and-tools/03-docker-and-compose.md) |
+| Node.js | 26.15.1 | クライアントのビルドと検査 | [Docker と Compose](../06-quality-and-tools/03-docker-and-compose.md) |
+| GNU Make | 指定なし | 検査とテストの手順をまとめる | [Make と GitHub Actions](../06-quality-and-tools/04-make-and-ci.md) |
+| GitHub Actions | — | プルリクエストでの検査 | [Make と GitHub Actions](../06-quality-and-tools/04-make-and-ci.md) |
+| `go/ast`、`go/types` | 標準ライブラリ | API のドキュメントを作る道具 | [API のドキュメントを作る道具](../06-quality-and-tools/05-api-doc-generator.md) |
 
 ### 開発の進め方
 

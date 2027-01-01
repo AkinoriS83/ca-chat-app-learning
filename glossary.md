@@ -2,7 +2,7 @@
 
 ca-chat-app の文書とコードで使う言葉を、一般の呼び方と対応させます。資料の中では、ca-chat-app の呼び方を使います。
 
-各資料を書くときに、語を加えていきます。今あるのは、`01-overview/`、`02-clean-architecture/`、`03-server/`、`04-security/`、`05-client/` に出てくる語です。
+各資料を書くときに、語を加えていきます。今あるのは、`01-overview/`、`02-clean-architecture/`、`03-server/`、`04-security/`、`05-client/`、`06-quality-and-tools/` に出てくる語です。
 
 ## Clean Architecture の用語
 
@@ -91,6 +91,24 @@ ca-chat-app の文書とコードで使う言葉を、一般の呼び方と対�
 | 復元された画面 | bfcache からの復元 | 離れたページを、ブラウザがメモリから元の状態で戻したもの | [クライアントの分け方](05-client/02-client-structure.md#ブラウザの出来事を受ける) |
 | 表示言語 | locale に近い | 画面の文言と日時の表記に使う言語。日本語か英語 | [多言語対応](05-client/04-i18n.md#表示言語を決める) |
 | 保存領域 | `localStorage` | ブラウザが出所ごとに値を保つ場所。表示言語だけを置く | [多言語対応](05-client/04-i18n.md#選んだ言語を覚える) |
+
+## 品質と道具の用語
+
+| 用語 | 一般の呼び方 | 意味 | 詳しい資料 |
+|---|---|---|---|
+| 1つの手順 | — | `make check`。検査とテストのすべてを、決まった順に行う | [Make](06-quality-and-tools/04-make-and-ci.md#9つのターゲット) |
+| ターゲット | target | `make` に頼める仕事の単位。`secrets`、`e2e` など | [Make](06-quality-and-tools/04-make-and-ci.md#makefile-を読む) |
+| 静的な検査 | 静的解析、lint | プログラムを動かさずに、コードを読んで誤りを見つけること | [静的な検査](06-quality-and-tools/02-static-analysis.md#動かさずに見つける) |
+| 構文木 | AST | コードを、入れ子の形に直したもの。検査の道具や `make api-doc` が読む | [API のドキュメント](06-quality-and-tools/05-api-doc-generator.md#コードを読む2つの段階) |
+| ロックファイル | lock file | 入れる依存物の版と、中身のハッシュ値の一覧 | [静的な検査](06-quality-and-tools/02-static-analysis.md#ロックファイル-同じものを入れる) |
+| E2E テスト | end-to-end test | ブラウザを操作して、画面からデータベースまでを通すテスト | [テストの道具](06-quality-and-tools/01-test-tools.md#playwright-ブラウザを操作する) |
+| ブラウザコンテキスト | browser context | 1つのブラウザの中の、Cookie などを共有しない独立した場所 | [テストの道具](06-quality-and-tools/01-test-tools.md#2人の利用者を2つのコンテキストで) |
+| 段 | stage | `Dockerfile` の `FROM` で始まる区切り。必要なものだけを次の段へ写す | [Docker](06-quality-and-tools/03-docker-and-compose.md#dockerfile-段を分けて作る) |
+| サービス | service | `compose.yaml` に書く、コンテナ1種類の設定 | [Compose](06-quality-and-tools/03-docker-and-compose.md#composeyaml-起動用と検査用) |
+| ボリューム | volume | コンテナを消しても残る、データの置き場所 | [Compose](06-quality-and-tools/03-docker-and-compose.md#データを残すか捨てるか) |
+| CI | 継続的インテグレーション | 変更のたびに、決まった検査を自動で行うこと。ここでは GitHub Actions | [GitHub Actions](06-quality-and-tools/04-make-and-ci.md#プルリクエストで動かす) |
+| ランナー | runner | GitHub Actions の命令を実行する機械 | [GitHub Actions](06-quality-and-tools/04-make-and-ci.md#プルリクエストで動かす) |
+| 必須の確認 | required status check | 成功するまでマージできない、と GitHub で指定した確認 | [GitHub Actions](06-quality-and-tools/04-make-and-ci.md#マージを止めるのはgithub-の設定) |
 
 ## アプリの用語
 

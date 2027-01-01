@@ -237,7 +237,7 @@ func (h *Handler) cleanup(w http.ResponseWriter, r *http.Request) {
 
 検査を通すために、設定を緩めたり、検査を止める注記を理由なく書いたりすることは、禁じられています。
 
-詳しくは `06-quality-and-tools/02-static-analysis.md` と `06-quality-and-tools/04-make-and-ci.md` で扱います。
+詳しくは、[静的な検査](../06-quality-and-tools/02-static-analysis.md)と [Make と GitHub Actions](../06-quality-and-tools/04-make-and-ci.md) で扱います。
 
 ## なぜこうしたか
 

@@ -80,11 +80,11 @@ ca-chat-app を手元で動かしておくと、理解しやすくなります([
 
 | 資料 | 内容 |
 |---|---|
-| `06-quality-and-tools/01-test-tools.md` | テストの道具 |
-| `06-quality-and-tools/02-static-analysis.md` | 静的な検査 |
-| `06-quality-and-tools/03-docker-and-compose.md` | Docker と Compose |
-| `06-quality-and-tools/04-make-and-ci.md` | Make と GitHub Actions |
-| `06-quality-and-tools/05-api-doc-generator.md` | API のドキュメントを作る道具 |
+| [テストの道具](06-quality-and-tools/01-test-tools.md) | `go test` と `-race`、Vitest の時計、Playwright の探し方と待ち方 |
+| [静的な検査](06-quality-and-tools/02-static-analysis.md) | golangci-lint、ESLint、gitleaks、配布物の検査、ロックファイル。見つけるものと見逃すもの |
+| [Docker と Compose](06-quality-and-tools/03-docker-and-compose.md) | 段を分けたビルド、`scratch`、profiles、healthcheck、secrets、ポートの公開 |
+| [Make と GitHub Actions](06-quality-and-tools/04-make-and-ci.md) | `make check` の9つのターゲット、失敗を忘れない書き方、プルリクエストでの検査 |
+| [API のドキュメントを作る道具](06-quality-and-tools/05-api-doc-generator.md) | `go/ast` と `go/types` でコードを読み、拒否の一覧までたどる |
 
 ### 07-development-process 開発の進め方
 
