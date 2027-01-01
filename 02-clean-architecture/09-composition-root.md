@@ -299,4 +299,4 @@ flowchart TD
 
 ## 次に読む資料
 
-`02-clean-architecture/10-follow-a-request.md`(準備中)
+[要求を追って、全層を通して読む](10-follow-a-request.md)

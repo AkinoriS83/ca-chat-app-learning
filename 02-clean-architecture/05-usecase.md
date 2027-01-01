@@ -347,7 +347,7 @@ func (d *Detached) Wait() { d.running.Wait() }
 
 **`PurgeExpired` は、途中で失敗しても続ける。** 申し込み、ログイン状態、計数の記録を順に消し、1つが失敗しても残りを行います。消すのは整理のためです。期限を過ぎたものを断る判定は、使う時に別に行っています。
 
-**`CurrentUser` は、ほとんど詰め替えだけ。** 利用者を確かめ、引いて返します。飛ばし禁止のために払う費用の例です。得失は `02-clean-architecture/13-tradeoffs.md` で扱います。
+**`CurrentUser` は、ほとんど詰め替えだけ。** 利用者を確かめ、引いて返します。飛ばし禁止のために払う費用の例です。得失は[得たものと、払ったもの](13-tradeoffs.md#ほとんど何もしないユースケース)で扱います。
 
 ほかの読むだけの4つ(`FindConversation`、`ListConversations`、`ReadListedConversation`、`ReadHistory`)は、手順5と6がありません。`FindConversation` だけが数えるのは、識別名を次々に試して利用者を探すことを抑えるためです(解釈)。
 

@@ -98,7 +98,7 @@ ADR-0001 は組み立てに「すべて」を許していますが、設定で�
 | `net/smtp` | `smtpnotice` |
 | `database/sql` | `pgstore` の中の `sqldb` |
 
-検査の仕組みと、検査をすり抜ける書き方は、`02-clean-architecture/11-enforcing-structure.md` で扱います。
+検査の仕組みと、検査をすり抜ける書き方は、[構造を検査で守る](11-enforcing-structure.md)で扱います。
 
 ## 呼び出しの向きと、依存の向き
 

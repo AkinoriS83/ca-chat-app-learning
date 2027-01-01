@@ -153,7 +153,7 @@ ADR(Architecture Decision Record)は、設計の判断を1件ずつ残す文書�
 
 | 技術 | 版 | 使い道 | 資料 |
 |---|---|---|---|
-| go-arch-lint | v1.19.3 | 層の間の `import` の検査 | `02-clean-architecture/11-enforcing-structure.md` |
+| go-arch-lint | v1.19.3 | 層の間の `import` の検査 | [構造を検査で守る](../02-clean-architecture/11-enforcing-structure.md) |
 | golangci-lint(depguard を含む) | v2.16.0 | サーバーの静的な検査 | `06-quality-and-tools/02-static-analysis.md` |
 | `go test`、`net/http/httptest` | 標準の仕組み | サーバーのテスト | `06-quality-and-tools/01-test-tools.md` |
 | Vitest | 5.1.2 | クライアントのテスト | `06-quality-and-tools/01-test-tools.md` |

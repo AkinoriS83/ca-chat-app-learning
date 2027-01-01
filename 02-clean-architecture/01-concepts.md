@@ -107,7 +107,7 @@ import (
 
 `net/http` も `database/sql` もありません。送信の手順は、HTTP で呼ばれることも、PostgreSQL に書かれることも知りません。
 
-Go は、パッケージが直接または間接に自分自身を `import` することも禁じています([Go の言語仕様「Import declarations」](https://go.dev/ref/spec#Import_declarations)。2027-01-01 に確認)。2つのパッケージが互いに知り合う形は、コンパイルの時点で失敗します。ただし、コンパイラーは循環を止めるだけで、どちらが内側かは知りません。向きの検査には別の道具が要ります(`02-clean-architecture/11-enforcing-structure.md`)。
+Go は、パッケージが直接または間接に自分自身を `import` することも禁じています([Go の言語仕様「Import declarations」](https://go.dev/ref/spec#Import_declarations)。2027-01-01 に確認)。2つのパッケージが互いに知り合う形は、コンパイルの時点で失敗します。ただし、コンパイラーは循環を止めるだけで、どちらが内側かは知りません。向きの検査には別の道具が要ります([構造を検査で守る](11-enforcing-structure.md))。
 
 ## 依存性逆転
 
@@ -244,7 +244,7 @@ flowchart LR
 
 ほとんど何も判断しないユースケースも書くことになります。たとえば [CurrentUser](../../../../ca-chat-app/blob/v0.1.0/server/internal/usecase/current_user.go)(ログインしている利用者を返す操作)は、ログイン状態を確かめた後は、利用者を引いて詰め替えるだけです。
 
-ca-chat-app は、この費用を数えて振り返ることにしています(仮説「チェックポイント」)。得失は `02-clean-architecture/13-tradeoffs.md` で扱います。
+ca-chat-app は、この費用を数えて振り返ることにしています(仮説「チェックポイント」)。得失は[得たものと、払ったもの](13-tradeoffs.md#ほとんど何もしないユースケース)で扱います。
 
 ## なぜこうしたか
 

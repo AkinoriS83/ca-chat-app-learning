@@ -2,7 +2,7 @@
 
 ca-chat-app の文書とコードで使う言葉を、一般の呼び方と対応させます。資料の中では、ca-chat-app の呼び方を使います。
 
-各資料を書くときに、語を加えていきます。今あるのは、`01-overview/` と、`02-clean-architecture/` の `09-composition-root.md` までに出てくる語です。
+各資料を書くときに、語を加えていきます。今あるのは、`01-overview/` と `02-clean-architecture/` に出てくる語です。
 
 ## Clean Architecture の用語
 
@@ -37,6 +37,9 @@ ca-chat-app の文書とコードで使う言葉を、一般の呼び方と対�
 | 確定、取り消し | コミット、ロールバック | トランザクションの書き込みを残すこと、なかったことにすること([説明](02-clean-architecture/07-outbound-adapter-pgstore.md#確定の範囲)) | `pgstore` |
 | 排他 | ロック | ほかの処理を待たせて、割り込みを防ぐこと。コードのコメントで使う。この資料では「ロック」 | `pgstore`、`memdelivery`、`memlimit` |
 | 待ち行列 | queue | 端末へ書き込む前に、届ける内容を溜めておく場所([説明](02-clean-architecture/06-inbound-adapters.md#口は待たせない)) | `httpapi` の `streamSink` |
+| 偽の実装 | fake、stub | テストで、インターフェイスの向こう側の代わりに使う実装。ライブラリを使わずに手で書く([説明](02-clean-architecture/12-testing-by-layer.md)) | 各層の `fakes_test.go` など |
+| 通しのテスト | 統合テスト | ハンドラーから保管までを、本物どうしでつないで動かすテスト([説明](02-clean-architecture/12-testing-by-layer.md#apptest-全部つないで動かす)) | `apptest` |
+| 構造の検査 | アーキテクチャのテスト | 層の決まりへの違反を、道具で見つけること([説明](02-clean-architecture/11-enforcing-structure.md)) | `server/.go-arch-lint.yml`、`server/.golangci.yml` |
 | 組(2人の組) | — | 1on1会話の2人。渡す順によらず同じ値になる | `domain` の `Pair` |
 | 再現 | reconstitution、restore | 保管した値からドメインの値を作り直すこと。検証をやり直さない([説明](02-clean-architecture/03-domain.md#再現-保管した値を検証せずに戻す)) | `domain` の `Restore…` |
 
@@ -74,5 +77,7 @@ ca-chat-app の文書とコードで使う言葉を、一般の呼び方と対�
 | YAGNI | You Aren't Gonna Need It。推測した機能を、先回りして作らないという考え方 |
 | ウォーキングスケルトン | 端から端まで動く、最小の形。最初に作る |
 | スライス | 機能を、画面から保管先まで縦に切った、開発の単位 |
+| 観察記録 | 構造が妨げや助けになった出来事の記録。`O-17` のような番号が付く([説明](02-clean-architecture/13-tradeoffs.md#観察記録25件から読めること)) |
+| パススルー | 判定を持たず、出力ポートの1つの操作に任せるだけのユースケース([説明](02-clean-architecture/13-tradeoffs.md#ほとんど何もしないユースケース)) |
 | 項目のID | `AUTH-03`、`MSG-07` など。[仕様](../../../ca-chat-app/blob/v0.1.0/docs/spec.md)の項目を指す。CMN は共通、AUTH は利用者と認証、CNV は会話、MSG はメッセージ、LNG は表示言語 |
 | 水準のID | `SEC-2`、`PERF-3` など。[企画書](../../../ca-chat-app/blob/v0.1.0/docs/project-plan.md)の非機能要件を指す |

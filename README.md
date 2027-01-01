@@ -40,11 +40,11 @@ ca-chat-app を手元で動かしておくと、理解しやすくなります([
 | [保管のアダプター](02-clean-architecture/07-outbound-adapter-pgstore.md) | 1つの型と3つのポート、SQL を発行する口、確定の範囲、3つの確認 |
 | [そのほかの出力側のアダプター](02-clean-architecture/08-outbound-adapters-others.md) | 配信、計数、パスワードの計算、メール、記録。差し替えで変わる範囲 |
 | [組み立て](02-clean-architecture/09-composition-root.md) | 手で書く依存の注入、起動点との分担、起動と停止の順 |
-| `02-clean-architecture/10-follow-a-request.md` | 要求を追って、全層を通して読む |
-| `02-clean-architecture/11-enforcing-structure.md` | 構造を検査で守る |
-| `02-clean-architecture/12-testing-by-layer.md` | 層ごとのテスト |
-| `02-clean-architecture/13-tradeoffs.md` | 得たものと払ったもの、採らなかった案 |
-| `02-clean-architecture/14-exercises.md` | 変更の練習 |
+| [要求を追って、全層を通して読む](02-clean-architecture/10-follow-a-request.md) | メッセージの送信と配信、パスワードの変更から接続の終了まで |
+| [構造を検査で守る](02-clean-architecture/11-enforcing-structure.md) | go-arch-lint と depguard、検査が止めない抜け道、レビューで見る場所 |
+| [層ごとのテスト](02-clean-architecture/12-testing-by-layer.md) | 何を偽の実装に替えるか、`apptest` の役割、誤りを見つけるテスト |
+| [得たものと、払ったもの](02-clean-architecture/13-tradeoffs.md) | 詰め替えの手間、委譲だけのユースケース、見直す時点、観察記録から読めること |
+| [変更の練習](02-clean-architecture/14-exercises.md) | 触る層を予想してから確かめる、6つの練習 |
 
 ### 03-server サーバーの技術
 
