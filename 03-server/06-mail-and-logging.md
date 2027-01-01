@@ -263,7 +263,7 @@ CMN-04 は、ログに出してはいけないものを挙げています。メ�
 | どの書式で出しても、`(伏せた値)` になる | `domain.Secret`、`domain.Token`([値を見せない型](../02-clean-architecture/03-domain.md#値を見せない型)) |
 | エラーの文面に、入力の値を入れない | すべての層の `errors.New` と `fmt.Errorf` |
 | 外から来たエラーを、包まずに替える | `smtpnotice`、`sqldb` |
-| PostgreSQL 自身のログに、当たった値を出さない | `compose.yaml`([前の資料](04-postgresql-and-pgx.md#保管先のログに値を残さない)) |
+| PostgreSQL 自身のログに、当たった値を出さない | `compose.yaml`([PostgreSQL の資料](04-postgresql-and-pgx.md#保管先のログに値を残さない)) |
 
 3つ目は、人が守る決まりです。そこで、失敗を起こしてエラーの文面を調べるテストがあります([TestAccountErrorsDoNotContainInput](../../../../ca-chat-app/blob/v0.1.0/server/internal/adapter/pgstore/accounts_test.go#L393-L412) など)。
 
@@ -295,7 +295,7 @@ func TestRecordKeepsOneLine(t *testing.T) {
 
 `slog.TextHandler` は、空白、表示できない文字、`"`、`=` を含む値を引用符で囲みます([log/slog「TextHandler.Handle」](https://pkg.go.dev/log/slog#TextHandler.Handle)。2027-01-02 に確認)。改行は `\n` という2文字になるので、行は増えません。文字列を自分でつないでログを作ると、この守りがなくなります。
 
-複数の goroutine が同時に書いても、行は混ざりません。1件につき、書き込みは順番に1回だけ行われるためです(同上)。ただし、順番がそろうのは**同じハンドラーの中だけ**です。ca-chat-app には3つのハンドラーがあり、同じ標準エラー出力に書きます。1件を1回の書き込みで出すので、実際に混ざることは考えにくいです(解釈)。
+複数の goroutine が同時に書いても、行は混ざりません。1件につき、書き込みは順番に1回だけ行われるためです(同上)。ただし、順番がそろうのは**同じ `slog` のハンドラーの中だけ**です(HTTP のハンドラーとは別のもので、1件の書き出しを受け持つ部品です)。ca-chat-app には、このハンドラーが3つあり、同じ標準エラー出力に書きます。1件を1回の書き込みで出すので、実際に混ざることは考えにくいです(解釈)。
 
 ### slog.Logger を使わない理由
 
@@ -317,7 +317,7 @@ func TestRecordKeepsOneLine(t *testing.T) {
 
 ## つまずきやすい点
 
-- **メールの画面は、`127.0.0.1` で開く。** `localhost` で開くと、アプリの Cookie がその画面にも送られます。
+- **メールの画面は、`127.0.0.1` で開く。** `localhost` で開くと、アプリの Cookie がその画面にも送られます([理由](../04-security/02-session-and-cookie.md#つまずきやすい点))。
 - **メールが届かないときは、ログを見る。** 再設定とメールアドレスの変更は、送信に失敗しても画面には成功と出ます。`level=ERROR` の行に `smtpnotice: …` とあれば、どの段階で失敗したかが分かります。
 - **再設定のメールが来ないのは、登録がないからかもしれない。** その場合、画面の表示は同じで、失敗の記録も残りません。誤りではなく、登録の有無を知らせないための仕様です。
 - **ログの時刻は UTC。** `eventlog` が受け取る時刻には、コンテナの時差の設定が反映されます。今の構成では UTC です。メールの `Date` は、コードで UTC に直しています。

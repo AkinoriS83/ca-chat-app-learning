@@ -150,7 +150,7 @@ ORDER BY last_sent_at DESC, id DESC LIMIT $4`
 
 ## 確定の範囲
 
-ユースケースは、トランザクションを知りません。まとめて確定したい読み書きは、出力ポートの1つの操作になっています([前の資料](04-ports.md#操作の形は手順に合わせる))。操作の中で範囲を区切るのが `InTx` です。
+ユースケースは、トランザクションを知りません。まとめて確定したい読み書きは、出力ポートの1つの操作になっています([ポートの資料](04-ports.md#操作の形は手順に合わせる))。操作の中で範囲を区切るのが `InTx` です。
 
 [pgstore/sqldb/sqldb.go の InTx](../../../../ca-chat-app/blob/v0.1.0/server/internal/adapter/pgstore/sqldb/sqldb.go#L128-L145)
 
@@ -239,7 +239,7 @@ func (d *DB) InTx(ctx context.Context, fn func(tx *Tx) error) error {
 
 ## 書き込む時の3つの確認を、SQL で実現する
 
-[ADR-0014](../../../../ca-chat-app/blob/v0.1.0/docs/adr/0014-conditional-write-placement.md) は、規則の判定をユースケースに置き、保管の操作が確かめてよいことを3つに限りました([前の資料](04-ports.md#操作の形は手順に合わせる))。SQL では次のように書きます。
+[ADR-0014](../../../../ca-chat-app/blob/v0.1.0/docs/adr/0014-conditional-write-placement.md) は、規則の判定をユースケースに置き、保管の操作が確かめてよいことを3つに限りました([ポートの資料](04-ports.md#操作の形は手順に合わせる))。SQL では次のように書きます。
 
 | 確かめること | SQL での書き方 | 例 |
 |---|---|---|
@@ -249,7 +249,7 @@ func (d *DB) InTx(ctx context.Context, fn func(tx *Tx) error) error {
 
 ### 1と2: パスワードの変更
 
-ユースケースの側は、[前の資料](05-usecase.md#判定と書き込みの間に割り込まれたら)で見ました。照合に使った値(`current`)を一緒に渡していました。受け取る側では、`expected` という名前の引数です。
+ユースケースの側は、[ユースケースの資料](05-usecase.md#判定と書き込みの間に割り込まれたら)で見ました。照合に使った値(`current`)を一緒に渡していました。受け取る側では、`expected` という名前の引数です。
 
 [pgstore/secrets.go の ChangeSecret](../../../../ca-chat-app/blob/v0.1.0/server/internal/adapter/pgstore/secrets.go#L153-L172)
 

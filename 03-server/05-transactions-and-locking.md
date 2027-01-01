@@ -97,7 +97,7 @@ sequenceDiagram
 
 `EXCLUDED.token_hash` の `EXCLUDED` は、「入れようとして、ぶつかった行」を指す名前です。
 
-どの制約に当たったかを知りたいときは、もう一手間かかります。`insertUser` は、連絡先と識別名のどちらに当たっても0行です。そこで、`CompleteRegistration` は連絡先の利用者を引き直して見分けています([accounts.go](../../../../ca-chat-app/blob/v0.1.0/server/internal/adapter/pgstore/accounts.go#L148-L156))。
+どの制約に当たったかを知りたいときは、もう一手間かかります。`insertUser` は、メールアドレスと識別名のどちらに当たっても0行です。そこで、`CompleteRegistration` はメールアドレスの利用者を引き直して見分けています([accounts.go](../../../../ca-chat-app/blob/v0.1.0/server/internal/adapter/pgstore/accounts.go#L148-L156))。
 
 ## 順番に通す: FOR UPDATE
 
@@ -283,7 +283,7 @@ INSERT INTO demo VALUES (1, 'old');
 
 次の順に打ちます。
 
-| 順 | 端末 A | 端末 B |
+| 順 | ターミナル A | ターミナル B |
 |---|---|---|
 | 1 | `BEGIN;` | |
 | 2 | `UPDATE demo SET secret = 'new1' WHERE id = 1 AND secret = 'old';` | |

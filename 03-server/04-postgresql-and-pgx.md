@@ -80,7 +80,7 @@ CREATE TABLE IF NOT EXISTS messages (
 |---|---|---|
 | `UUID` | 識別子 | 乱数から作った128ビットの値。`gen_random_uuid()` で作る |
 | `BIGINT` | `position` | 64ビットの整数。会話ごとに1から始まる |
-| `TEXT` | 本文、連絡先など | 長さの上限のない文字列 |
+| `TEXT` | 本文、メールアドレスなど | 長さの上限のない文字列 |
 | `BYTEA` | `token_hash` | バイトの列。SHA-256 の32バイトをそのまま入れる |
 | `TIMESTAMPTZ` | 日時 | 時差を考えた日時 |
 
@@ -99,7 +99,7 @@ CREATE TABLE IF NOT EXISTS messages (
 | `conversations (user_low, user_high)` の `UNIQUE` | 同じ2人の会話は1つ | CNV-05 |
 | `messages (sender_id, send_id)` の `UNIQUE` | 同じ送信は1通 | MSG-08 |
 | `messages (conversation_id, position)` の主キー | 同じ会話に、同じ順序は1つ | MSG-07 |
-| `applications.contact` の主キー | 登録の申し込みは、連絡先ごとに1つ | AUTH-08 |
+| `applications.contact` の主キー | 登録の申し込みは、メールアドレスごとに1つ | AUTH-08 |
 
 `conversations` の制約が働くのは、2人をいつも同じ順に並べているからです。アリスからボブでも、ボブからアリスでも、`user_low` と `user_high` は同じ値になります([2人の組](../02-clean-architecture/03-domain.md#2人の組))。並べ替えがなければ、2つの会話ができてしまいます。
 

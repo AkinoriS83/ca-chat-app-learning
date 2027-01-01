@@ -1,6 +1,8 @@
 # 用語集
 
-ca-chat-app の文書とコードで使う言葉を、一般の呼び方と対応させます。資料の中では、ca-chat-app の呼び方を使います。
+ca-chat-app の文書とコードで使う言葉を、一般の呼び方と対応させます。
+
+資料の説明では、「パスワード」「メールアドレス」「ログ」のような、ふつうの言い方も使います。コードの名前や引用と並べる所では、「秘密」「連絡先」「記録」のような ca-chat-app の言い方になります。指すものは同じです。
 
 探すときは、ページの中を検索するのが早道です。分野ごとに並べています。
 
@@ -23,31 +25,31 @@ ca-chat-app の文書とコードで使う言葉を、一般の呼び方と対�
 
 | 用語 | 一般の呼び方 | 意味 | 置き場所 |
 |---|---|---|---|
-| ドメイン | Entities | 利用者、会話、メッセージと、それらが常に満たす規則 | `domain` |
-| ユースケース | Use Case、Interactor | 操作ごとの手順 | `usecase` |
-| 入力ポート | Input Port | 外側がユースケースを呼ぶためのインターフェイスと、受け渡すデータ構造 | `inport` |
-| 出力ポート | 保管については Repository や Gateway のインターフェイス | ユースケースが外側に求めるインターフェイス | `outport` |
-| アダプター(入力側) | Controller など | 入力ポートを呼ぶ部品 | `httpapi`、`schedule` |
-| ハンドラー | Controller | 入力側のアダプターのうち、HTTP の要求を受けるもの | `httpapi` |
-| アダプター(出力側) | 保管については Repository や Gateway の実装 | 出力ポートを実装する部品 | `pgstore`、`memdelivery` など |
+| ドメイン | Entities | 利用者、会話、メッセージと、それらが常に満たす規則([説明](02-clean-architecture/03-domain.md#ドメインに置くもの)) | `domain` |
+| ユースケース | Use Case、Interactor | 操作ごとの手順([説明](02-clean-architecture/05-usecase.md#1つの操作に1つの型)) | `usecase` |
+| 入力ポート | Input Port | 外側がユースケースを呼ぶためのインターフェイスと、受け渡すデータ構造([説明](02-clean-architecture/04-ports.md#入力ポート)) | `inport` |
+| 出力ポート | 保管については Repository や Gateway のインターフェイス | ユースケースが外側に求めるインターフェイス([説明](02-clean-architecture/04-ports.md#出力ポート)) | `outport` |
+| アダプター(入力側) | Controller など | 入力ポートを呼ぶ部品([説明](02-clean-architecture/06-inbound-adapters.md#外からのきっかけを入力ポートの呼び出しに変える)) | `httpapi`、`schedule` |
+| ハンドラー | Controller | 入力側のアダプターのうち、HTTP の要求を受けるもの([説明](02-clean-architecture/06-inbound-adapters.md#ハンドラーの形)) | `httpapi` |
+| アダプター(出力側) | 保管については Repository や Gateway の実装 | 出力ポートを実装する部品([説明](02-clean-architecture/07-outbound-adapter-pgstore.md#出力側のアダプター)) | `pgstore`、`memdelivery` など |
 | 組み立て | Composition Root、Main | 部品を作ってつなぎ、起動する場所([説明](02-clean-architecture/09-composition-root.md)) | `app`、`cmd/server` |
 | 依存の注入 | dependency injection | 使う部品を、自分で作らずに外から受け取ること。ca-chat-app では、道具を使わず手で書く([説明](02-clean-architecture/09-composition-root.md#appnew-部品をつなぐ)) | `app` |
-| 起動点 | main、エントリーポイント | プログラムが始まる場所。起動時の指定を読み、`app.New` を呼ぶ | `cmd/server` |
-| 口 | interface | 呼ぶ側に見せるインターフェイス。「入力ポートの口」「端末へ届ける口」のように使う | — |
+| 起動点 | main、エントリーポイント | プログラムが始まる場所。起動時の指定を読み、`app.New` を呼ぶ([説明](02-clean-architecture/09-composition-root.md#起動点との分担)) | `cmd/server` |
+| 口 | interface | 呼ぶ側に見せるインターフェイス。「入力ポートの口」「端末へ届ける口」のように使う([説明](02-clean-architecture/04-ports.md#端末へ届ける口が2つある)) | — |
 | 操作の約束 | contract | 出力ポートのコメントに書いた、実装が守ること([説明](02-clean-architecture/04-ports.md#操作の約束)) | `outport` |
 | 拒否 | — | 決まりに従って要求を断ること。`inport.Rejection` で返す([説明](02-clean-architecture/04-ports.md#拒否と失敗を分ける)) | `inport`、`usecase` |
-| 失敗 | — | 処理を終えられなかったこと。`Rejection` 以外のすべてのエラー | 各層 |
+| 失敗 | — | 処理を終えられなかったこと。`Rejection` 以外のすべてのエラー([説明](02-clean-architecture/04-ports.md#拒否と失敗を分ける)) | 各層 |
 | 検証を通った値 | Value Object に近い | 作る時に規則を確かめた型の値([説明](02-clean-architecture/03-domain.md#検証を通った値だけを型にする)) | `domain` の `Body` など |
 | 切り離した処理 | バックグラウンド処理 | 応答の後も続ける処理。メールの送信に使う([説明](02-clean-architecture/05-usecase.md#応答の後も続ける処理)) | `usecase` の `Detached` |
 | 詰め替え | mapping | 同じ内容を、境界ごとの別の型に写すこと([説明](02-clean-architecture/06-inbound-adapters.md#詰め替えは2回ある)) | `httpapi`、`usecase` |
 | 確定、取り消し | コミット、ロールバック | トランザクションの書き込みを残すこと、なかったことにすること([説明](02-clean-architecture/07-outbound-adapter-pgstore.md#確定の範囲)) | `pgstore` |
-| 排他 | ロック | ほかの処理を待たせて、割り込みを防ぐこと。コードのコメントで使う。この資料では「ロック」 | `pgstore`、`memdelivery`、`memlimit` |
+| 排他 | ロック | ほかの処理を待たせて、割り込みを防ぐこと。コードのコメントで使う。この資料では「ロック」([説明](02-clean-architecture/08-outbound-adapters-others.md#ロックを持ったまま外のコードを呼ばない)) | `pgstore`、`memdelivery`、`memlimit` |
 | 計数 | counter | 要求や失敗の回数を、期間の中で数えること([説明](02-clean-architecture/08-outbound-adapters-others.md#memlimit-頻度と失敗の計数)) | `memlimit` |
 | 待ち行列 | queue | 端末へ書き込む前に、届ける内容を溜めておく場所([説明](02-clean-architecture/06-inbound-adapters.md#口は待たせない)) | `httpapi` の `streamSink` |
 | 偽の実装 | fake、stub | テストで、インターフェイスの向こう側の代わりに使う実装。ライブラリを使わずに手で書く([説明](02-clean-architecture/12-testing-by-layer.md)) | 各層の `fakes_test.go` など |
 | 通しのテスト | 統合テスト | ハンドラーから保管までを、本物どうしでつないで動かすテスト([説明](02-clean-architecture/12-testing-by-layer.md#apptest-全部つないで動かす)) | `apptest` |
 | 構造の検査 | アーキテクチャのテスト | 層の決まりへの違反を、道具で見つけること([説明](02-clean-architecture/11-enforcing-structure.md)) | `server/.go-arch-lint.yml`、`server/.golangci.yml` |
-| 組(2人の組) | — | 1on1会話の2人。渡す順によらず同じ値になる | `domain` の `Pair` |
+| 組(2人の組) | — | 1on1会話の2人。渡す順によらず同じ値になる([説明](02-clean-architecture/03-domain.md#2人の組)) | `domain` の `Pair` |
 | 再現 | reconstitution、restore | 保管した値からドメインの値を作り直すこと。検証をやり直さない([説明](02-clean-architecture/03-domain.md#再現-保管した値を検証せずに戻す)) | `domain` の `Restore…` |
 
 ## サーバーの技術の用語
@@ -124,26 +126,29 @@ ca-chat-app の文書とコードで使う言葉を、一般の呼び方と対�
 
 定義は、ca-chat-app の[ユースケース記述](../../../ca-chat-app/blob/v0.1.0/docs/use-cases.md)「用語」にあります。
 
-| 用語 | ふつうの言い方 |
-|---|---|
-| 利用者 | 登録を済ませ、ログインしている人 |
-| 訪問者 | 登録していない人、またはログインしていない人 |
-| 雛形の利用者 | ca-chat-app を使って、自分のサービスを作る開発者 |
-| 連絡先 | メールアドレス |
-| 識別名 | 重複しないユーザー名。相手を探すときに使う |
-| 表示名 | 画面に出る名前。重複してよい |
-| 認証に用いる秘密 | パスワード。「秘密」とだけ書くこともある |
-| 資格 | トークン。ログイン状態を示すものと、メールのリンクに載せる一時的なものがある |
-| 案内 | システムが送るメール |
-| 申し込み | 登録、再設定、メールアドレスの変更の途中の状態。メールのリンクを開いて完了する。期限がある |
-| 送信元 | 要求を送ってきた相手のアドレス。頻度の上限を数える単位の1つ |
-| 頻度の上限 | レート制限。一定の期間に受け付ける回数の上限 |
-| 順序 | 会話の中のメッセージの通し番号。コードでは `Position` |
-| 送信の識別子 | 送信ごとに端末が決める値。送り直しを見分ける。冪等キーに当たる |
-| 端末 | 利用者がアプリを使う単位。1つのブラウザが1つの端末に当たる。ca-chat-app の文書では、ブラウザで動くプログラムや、開発者の PC を指すこともある |
-| クライアント | ブラウザで動くプログラム(`client/`)。この資料での呼び方。ca-chat-app の文書では、多くの場合「端末」 |
-| 配信 | 保管したメッセージを、開いている画面へすぐに届けること |
-| 出所 | オリジン(origin)。スキーム、ホスト、ポートの組 |
+| 用語 | ふつうの言い方 | 詳しい資料 |
+|---|---|---|
+| 利用者 | 登録を済ませ、ログインしている人 | — |
+| 訪問者 | 登録していない人、またはログインしていない人 | — |
+| 雛形の利用者 | ca-chat-app を使って、自分のサービスを作る開発者 | [ca-chat-app とは](01-overview/01-what-is-ca-chat-app.md#サービスではなく雛形) |
+| 設置環境 | 雛形を構築して動かしている環境。この資料では「本番の環境」。`v0.1.0` の時点では、まだない | — |
+| 連絡先 | メールアドレス | [ドメイン](02-clean-architecture/03-domain.md#どんな規則があるか) |
+| 識別名 | 重複しないユーザー名。相手を探すときに使う | [ドメイン](02-clean-architecture/03-domain.md#どんな規則があるか) |
+| 表示名 | 画面に出る名前。重複してよい | [ドメイン](02-clean-architecture/03-domain.md#どんな規則があるか) |
+| 認証に用いる秘密 | パスワード。「秘密」とだけ書くこともある | [パスワードの保管](04-security/01-password-storage.md) |
+| 資格 | トークン。ログイン状態を示すものと、メールのリンクに載せる一時的なものがある | [ログイン状態](04-security/02-session-and-cookie.md#資格を作る)、[メールのリンク](04-security/04-tokens-and-links.md#資格の作り方と保管) |
+| 案内 | システムが送るメール | [メールとログ](03-server/06-mail-and-logging.md#メール) |
+| 行き先 | メールのリンク。開くと、手続きを続ける画面が出る | [メールのリンク](04-security/04-tokens-and-links.md#資格を断片に置く) |
+| 申し込み | 登録、再設定、メールアドレスの変更の途中の状態。メールのリンクを開いて完了する。期限がある | [メールのリンク](04-security/04-tokens-and-links.md#リンクはメールを読めることの証明) |
+| 送信元 | 要求を送ってきた相手のアドレス。頻度の上限を数える単位の1つ | [HTTP の API](03-server/02-http-api.md#送信元をヘッダーから取らない) |
+| 頻度の上限 | レート制限。一定の期間に受け付ける回数の上限 | [頻度の上限](04-security/05-rate-limit-and-information-leak.md#すべての上限) |
+| 1on1会話 | 2人の利用者の、1対1の会話。同じ2人の間に1つだけある | [ドメイン](02-clean-architecture/03-domain.md#2人の組) |
+| 順序 | 会話の中のメッセージの通し番号。コードでは `Position` | [トランザクション](03-server/05-transactions-and-locking.md#順番に通す-for-update) |
+| 送信の識別子 | 送信ごとに端末が決める値。送り直しを見分ける。冪等キーに当たる | [トランザクション](03-server/05-transactions-and-locking.md#送り直しを見分ける) |
+| 端末 | 利用者がアプリを使う単位。1つのブラウザが1つの端末に当たる。ca-chat-app の文書では、ブラウザで動くプログラムや、開発者の PC を指すこともある | — |
+| クライアント | ブラウザで動くプログラム(`client/`)。この資料での呼び方。ca-chat-app の文書では、多くの場合「端末」 | [クライアントの分け方](05-client/02-client-structure.md) |
+| 配信 | 保管したメッセージを、開いている画面へすぐに届けること | [WebSocket](03-server/03-websocket.md) |
+| 出所 | オリジン(origin)。スキーム、ホスト、ポートの組 | [別のサイトからの要求](04-security/03-cross-origin-defense.md#出所とサイト) |
 
 ## 開発の進め方の用語
 

@@ -211,6 +211,7 @@ function parseMessage(value: unknown): Message | undefined {
 | `conversation.ts` | 開いている会話。履歴と送信 |
 | `account.ts` | ログイン済みの画面の、3つの編集 |
 | `language.ts` | 表示言語 |
+| `link.ts` | メールのリンクの断片から、種類と資格を読み取る |
 | `store.ts`、`request.ts`、`messages.ts` | 共通の仕組み |
 | `types.ts`、`screens.ts` | 型 |
 
@@ -330,8 +331,8 @@ mount(App, { target, props: { app, language } });
 
 | 部分 | 確かめる手段 |
 |---|---|
-| `state/` | Vitest の自動テスト |
-| `ui/` | 型の検査、E2E テストの1つの流れ、開発者の手での確認 |
+| `state/`、`ui/` の日時の表記 | Vitest の自動テスト |
+| `ui/` の残り | 型の検査、E2E テストの1つの流れ、開発者の手での確認 |
 | `api/`、`main.ts` | 同上 |
 
 画面の部品をテストする道具は、入れていません([ADR-0006](../../../../ca-chat-app/blob/v0.1.0/docs/adr/0006-check-and-test-tools.md)「決定」)。だからこそ、難しい手順を `ui/` に書かず `state/` に寄せることに意味があります(解釈)。

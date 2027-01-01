@@ -237,7 +237,7 @@ flowchart TD
 
 ## apptest: 全部つないで、動かす
 
-最後に、本物どうしをつなぎます。`apptest` は、成果物と同じ `app.New` を使い、HTTP で要求を送ります。替えるのは、外部へのメールの送信だけです。
+最後に、本物どうしをつなぎます。`apptest` は、ca-chat-app の文書が「通しのテスト」と呼ぶものです。成果物と同じ `app.New` を使い、HTTP で要求を送ります。替えるのは、外部へのメールの送信だけです。
 
 [apptest/secret_test.go の TestChangeSecret の前半](../../../../ca-chat-app/blob/v0.1.0/server/internal/apptest/secret_test.go#L167-L185)
 
@@ -263,13 +263,13 @@ func TestChangeSecret(t *testing.T) {
 	}
 ```
 
-[前の資料の (b)](10-follow-a-request.md#b-パスワードの変更から接続の終了まで) で追った流れが、そのままテストになっています。2つの端末で接続し、片方でパスワードを変え、もう片方の接続が閉じることを見ます。
+[全層を通して読んだ資料の (b)](10-follow-a-request.md#b-パスワードの変更から接続の終了まで) で追った流れが、そのままテストになっています。2つの端末で接続し、片方でパスワードを変え、もう片方の接続が閉じることを見ます。
 
 このテストにしか確かめられないことが、3つあります。
 
 - **つなぎ方。** `Subscribe` と `Logout` に、同じ `memdelivery` を渡しているか。
 - **層をまたぐ順。** 「読み取れない要求の拒否」はハンドラー、「ログインの確認」はユースケースにあります。どちらが先かは、片方の層だけでは分かりません。
-- **約束の食い違い。** 偽の実装の真似方が間違っていても、ここでは本物どうしが会う。
+- **約束の食い違い。** 偽の実装の真似方が間違っていても、ここでは本物どうしをつなぐので、食い違いが表に出ます。
 
 ### なぜ、全部を apptest で確かめないのか
 
@@ -321,7 +321,7 @@ func TestChangeSecret(t *testing.T) {
 
 ## 動かしてみる
 
-ca-chat-app の[端末の用意](../../../../ca-chat-app/blob/v0.1.0/README.md)が済んでいれば、次の1行で、速い2つの層だけを動かせます。データベースは要りません。
+ca-chat-app の README「[端末を用意する](../../../../ca-chat-app/blob/v0.1.0/README.md)」が済んでいれば、次の1行で、速い2つの層だけを動かせます。データベースは要りません。
 
 ```text
 docker compose --profile check run --rm --no-deps go go test ./internal/domain/ ./internal/usecase/

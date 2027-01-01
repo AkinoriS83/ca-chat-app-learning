@@ -116,7 +116,7 @@ func (f *fixture) serve(t *testing.T) *httptest.Server {
 
 WebSocket は、HTTP の接続を途中で切り替えます。接続そのものが要るので、`NewServer` で自分の機械の中に本物のサーバーを立てます。
 
-後始末の順を見てください。先に動くのは、後から登録した `f.handler.Close` です。配信の接続を閉じてから、サーバーを止めます。WebSocket に切り替えた接続は `net/http` の管理から外れるので、ハンドラーの側で閉じます。本番の[停止の順](../02-clean-architecture/09-composition-root.md)と同じ考え方です。
+後始末の順を見てください。先に動くのは、後から登録した `f.handler.Close` です。配信の接続を閉じてから、サーバーを止めます。WebSocket に切り替えた接続は `net/http` の管理から外れるので、ハンドラーの側で閉じます。本番の[停止の順](../02-clean-architecture/09-composition-root.md#停止の順)と同じ考え方です。
 
 Go 1.27 には、後始末まで行う `NewTestServer` が加わりました。公式の文書は、ほとんどのテストにこちらを勧めています([net/http/httptest](https://pkg.go.dev/net/http/httptest#Server)。2027-01-02 に確認)。ca-chat-app は `NewServer` を使っています。
 
@@ -450,7 +450,7 @@ E2E テストで確かめているのは Chromium だけです。イメージに
 - **E2E テストが落ちても、原因の場所は分からない。** 分かるのは「画面に出なかった」ことだけです。名前を1文字間違えたボタンでは、30秒待った後に `waiting for getByRole(…)` と表示されました。先に `make server-test` と `make client-test` を見ます。
 - **E2E テストの前に、ビルドが要る。** `make e2e` はビルドから行います。`docker compose run` だけを直接使うと、古いイメージのまま動きます。
 - **`await` を忘れると、確かめずに通ることがある。** Playwright の表明は非同期です。`await` がないと、結果を待たずに次へ進みます。
-- **`go test` の単独の実行では、データベースのテストが落ちる。** 接続の指定がないためです。速い層だけを動かす方法は、[先の資料](../02-clean-architecture/12-testing-by-layer.md#動かしてみる)にあります。
+- **`go test` の単独の実行では、データベースのテストが落ちる。** 接続の指定がないためです。速い層だけを動かす方法は、[層ごとのテスト](../02-clean-architecture/12-testing-by-layer.md#動かしてみる)にあります。
 
 ## 次に読む資料
 

@@ -93,7 +93,7 @@ Nginx や Node.js は動いていません。Go のプログラムが、次の3�
 |---|---|
 | [server/](../../../../ca-chat-app/tree/v0.1.0/server) | サーバー。Go のモジュール。層ごとのパッケージは `internal/` の下 |
 | [client/](../../../../ca-chat-app/tree/v0.1.0/client) | ブラウザで動く画面。Svelte と TypeScript |
-| [e2e/](../../../../ca-chat-app/tree/v0.1.0/e2e) | ブラウザを操作して、全体を通すテスト |
+| [e2e/](../../../../ca-chat-app/tree/v0.1.0/e2e) | ブラウザを操作して、全体を通すテスト(E2E テスト) |
 | [tools/apidoc/](../../../../ca-chat-app/tree/v0.1.0/tools/apidoc) | サーバーのコードから API のドキュメントを作る道具。`server/` とは別のモジュール |
 | [scripts/](../../../../ca-chat-app/tree/v0.1.0/scripts) | 配布物の検査と、パスワードのファイルを作るスクリプト |
 | [docs/](../../../../ca-chat-app/tree/v0.1.0/docs) | 企画書、ユースケース記述、仕様、ADR など |
@@ -108,7 +108,7 @@ ADR(Architecture Decision Record)は、設計の判断を1件ずつ残す文書�
 サーバーには Clean Architecture の層があり、クライアントにはありません。
 
 - **サーバー**: 7つの層に分け、`import` の向きを検査で強制します。[Clean Architecture の考え方](../02-clean-architecture/01-concepts.md)から説明します。
-- **クライアント**: 表示、状態と手順、通信、起動の4つに分けます。`import` の向きは検査しますが、層は重ねません。規則を担うのはサーバーで、クライアントには守る対象がないためです([ADR-0002](../../../../ca-chat-app/blob/v0.1.0/docs/adr/0002-client-implementation.md)「検討した代替案」)。
+- **クライアント**: 表示、状態と手順、通信、起動の4つに分けます。`import` の向きは検査しますが、層は重ねません。規則を担うのはサーバーで、クライアントには守る対象がないためです([ADR-0002](../../../../ca-chat-app/blob/v0.1.0/docs/adr/0002-client-implementation.md)「検討した代替案」)。[クライアントの分け方](../05-client/02-client-structure.md)で説明します。
 
 ## 技術の一覧
 
@@ -138,6 +138,7 @@ ADR(Architecture Decision Record)は、設計の判断を1件ずつ残す文書�
 | `Host`、`Sec-Fetch-Site`、`Origin` の確認 | — | 別のサイトからの要求を拒む | [別のサイトからの要求への防御](../04-security/03-cross-origin-defense.md) |
 | メールのリンクに載せる一時的な資格 | — | 登録、再設定、メールアドレスの変更 | [メールのリンクと一時的な資格](../04-security/04-tokens-and-links.md) |
 | 頻度の上限、失敗の計数 | — | 総当たりと濫用を抑える | [頻度の上限と、情報の漏れ](../04-security/05-rate-limit-and-information-leak.md) |
+| Svelte の `{…}`、ESLint の禁止の規則 | — | 入力を、画面の中でプログラムとして動かさない | [頻度の上限と、情報の漏れ](../04-security/05-rate-limit-and-information-leak.md) |
 
 ### クライアント
 
@@ -154,13 +155,16 @@ ADR(Architecture Decision Record)は、設計の判断を1件ずつ残す文書�
 | 技術 | 版 | 使い道 | 資料 |
 |---|---|---|---|
 | go-arch-lint | v1.19.3 | 層の間の `import` の検査 | [構造を検査で守る](../02-clean-architecture/11-enforcing-structure.md) |
+| gofmt | Go に付属 | サーバーの書式の検査 | [静的な検査](../06-quality-and-tools/02-static-analysis.md) |
 | golangci-lint(depguard を含む) | v2.16.0 | サーバーの静的な検査 | [静的な検査](../06-quality-and-tools/02-static-analysis.md) |
 | `go test`、`net/http/httptest` | 標準の仕組み | サーバーのテスト | [テストの道具](../06-quality-and-tools/01-test-tools.md) |
 | Vitest | 5.1.2 | クライアントのテスト | [テストの道具](../06-quality-and-tools/01-test-tools.md) |
-| Playwright | 1.66.1 | 全体を通すテスト | [テストの道具](../06-quality-and-tools/01-test-tools.md) |
+| Playwright | 1.66.1 | 全体を通すテスト(E2E テスト) | [テストの道具](../06-quality-and-tools/01-test-tools.md) |
 | svelte-check | 4.8.2 | クライアントの型の検査 | [静的な検査](../06-quality-and-tools/02-static-analysis.md) |
 | ESLint | 10.17.0 | クライアントの静的な検査 | [静的な検査](../06-quality-and-tools/02-static-analysis.md) |
 | gitleaks | v8.30.1 | 秘密がリポジトリに入っていないかの検査 | [静的な検査](../06-quality-and-tools/02-static-analysis.md) |
+| シェルスクリプト(`scripts/check-external-refs.sh`) | — | 配布物が外部を参照していないかの検査 | [静的な検査](../06-quality-and-tools/02-static-analysis.md) |
+| ロックファイル(`npm ci`、`go.sum`) | — | 依存物の版と中身を固定する | [静的な検査](../06-quality-and-tools/02-static-analysis.md) |
 | Docker、Docker Compose | 指定なし | 起動、ビルド、検査をすべてコンテナで行う | [Docker と Compose](../06-quality-and-tools/03-docker-and-compose.md) |
 | Node.js | 26.15.1 | クライアントのビルドと検査 | [Docker と Compose](../06-quality-and-tools/03-docker-and-compose.md) |
 | GNU Make | 指定なし | 検査とテストの手順をまとめる | [Make と GitHub Actions](../06-quality-and-tools/04-make-and-ci.md) |

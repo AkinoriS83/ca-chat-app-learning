@@ -35,7 +35,7 @@ ca-chat-app を手元で動かしておくと、理解しやすくなります([
 | [入力ポートと出力ポート](02-clean-architecture/04-ports.md) | 18の操作の口、境界のデータ構造、拒否と失敗、操作の約束 |
 | [ユースケース](02-clean-architecture/05-usecase.md) | 手順の共通形、時計と乱数、割り込みの扱い、18のユースケースの一覧 |
 | [入力側のアダプター](02-clean-architecture/06-inbound-adapters.md) | ハンドラーの形、判定してよい範囲、詰め替え、時間で動く部品 |
-| [保管のアダプター](02-clean-architecture/07-outbound-adapter-pgstore.md) | 1つの型と3つのポート、SQL を発行する口、確定の範囲、3つの確認 |
+| [保管のアダプター: pgstore](02-clean-architecture/07-outbound-adapter-pgstore.md) | 1つの型と3つのポート、SQL を発行する口、確定の範囲、3つの確認 |
 | [そのほかの出力側のアダプター](02-clean-architecture/08-outbound-adapters-others.md) | 配信、計数、パスワードの計算、メール、記録。差し替えで変わる範囲 |
 | [組み立て](02-clean-architecture/09-composition-root.md) | 手で書く依存の注入、起動点との分担、起動と停止の順 |
 | [要求を追って、全層を通して読む](02-clean-architecture/10-follow-a-request.md) | メッセージの送信と配信、パスワードの変更から接続の終了まで |
