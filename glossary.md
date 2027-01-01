@@ -2,7 +2,7 @@
 
 ca-chat-app の文書とコードで使う言葉を、一般の呼び方と対応させます。資料の中では、ca-chat-app の呼び方を使います。
 
-各資料を書くときに、語を加えていきます。今あるのは、`01-overview/` と、`02-clean-architecture/` の `05-usecase.md` までに出てくる語です。
+各資料を書くときに、語を加えていきます。今あるのは、`01-overview/` と、`02-clean-architecture/` の `09-composition-root.md` までに出てくる語です。
 
 ## Clean Architecture の用語
 
@@ -25,13 +25,18 @@ ca-chat-app の文書とコードで使う言葉を、一般の呼び方と対�
 | アダプター(入力側) | Controller など | 入力ポートを呼ぶ部品 | `httpapi`、`schedule` |
 | ハンドラー | Controller | 入力側のアダプターのうち、HTTP の要求を受けるもの | `httpapi` |
 | アダプター(出力側) | 保管については Repository や Gateway の実装 | 出力ポートを実装する部品 | `pgstore`、`memdelivery` など |
-| 組み立て | Composition Root、Main | 部品を作ってつなぎ、起動する場所 | `app`、`cmd/server` |
+| 組み立て | Composition Root、Main | 部品を作ってつなぎ、起動する場所([説明](02-clean-architecture/09-composition-root.md)) | `app`、`cmd/server` |
+| 起動点 | main、エントリーポイント | プログラムが始まる場所。起動時の指定を読み、`app.New` を呼ぶ | `cmd/server` |
 | 口 | interface | 呼ぶ側に見せるインターフェイス。「入力ポートの口」「端末へ届ける口」のように使う | — |
 | 操作の約束 | contract | 出力ポートのコメントに書いた、実装が守ること([説明](02-clean-architecture/04-ports.md#操作の約束)) | `outport` |
 | 拒否 | — | 決まりに従って要求を断ること。`inport.Rejection` で返す([説明](02-clean-architecture/04-ports.md#拒否と失敗を分ける)) | `inport`、`usecase` |
 | 失敗 | — | 処理を終えられなかったこと。`Rejection` 以外のすべてのエラー | 各層 |
 | 検証を通った値 | Value Object に近い | 作る時に規則を確かめた型の値([説明](02-clean-architecture/03-domain.md#検証を通った値だけを型にする)) | `domain` の `Body` など |
 | 切り離した処理 | バックグラウンド処理 | 応答の後も続ける処理。メールの送信に使う([説明](02-clean-architecture/05-usecase.md#応答の後も続ける処理)) | `usecase` の `Detached` |
+| 詰め替え | mapping | 同じ内容を、境界ごとの別の型に写すこと([説明](02-clean-architecture/06-inbound-adapters.md#詰め替えは2回ある)) | `httpapi`、`usecase` |
+| 確定、取り消し | コミット、ロールバック | トランザクションの書き込みを残すこと、なかったことにすること([説明](02-clean-architecture/07-outbound-adapter-pgstore.md#確定の範囲)) | `pgstore` |
+| 排他 | ロック | ほかの処理を待たせて、割り込みを防ぐこと。コードのコメントで使う。この資料では「ロック」 | `pgstore`、`memdelivery`、`memlimit` |
+| 待ち行列 | queue | 端末へ書き込む前に、届ける内容を溜めておく場所([説明](02-clean-architecture/06-inbound-adapters.md#口は待たせない)) | `httpapi` の `streamSink` |
 | 組(2人の組) | — | 1on1会話の2人。渡す順によらず同じ値になる | `domain` の `Pair` |
 | 再現 | reconstitution、restore | 保管した値からドメインの値を作り直すこと。検証をやり直さない([説明](02-clean-architecture/03-domain.md#再現-保管した値を検証せずに戻す)) | `domain` の `Restore…` |
 

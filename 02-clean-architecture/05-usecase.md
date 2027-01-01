@@ -410,4 +410,4 @@ func (d *Detached) Wait() { d.running.Wait() }
 
 ## 次に読む資料
 
-`02-clean-architecture/06-inbound-adapters.md`(準備中)
+[入力側のアダプター](06-inbound-adapters.md)
